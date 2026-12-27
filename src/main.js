@@ -1,3 +1,4 @@
+import './styles/fonts.css';
 import './styles/main.css';
 import { EFFECTS_CONFIG } from './config/site.js';
 import { initAnimations } from './effects/animations.js';
@@ -6,46 +7,46 @@ import { initInteractions } from './ui/interactions.js';
 const animations = initAnimations();
 initInteractions({ onLayoutChange: animations.refresh });
 
-// Carregamento assíncrono do Three.js ambiental apenas em desktop sem redução de movimento
+// Carregamento assíncrono do WebGL nativo leve apenas em desktop sem redução de movimento
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-let disposeThree = null;
+let disposeWebGL = null;
 
-async function mountThreeIfEligible() {
-  if (disposeThree) return;
+async function mountWebGLIfEligible() {
+  if (disposeWebGL) return;
   if (reducedMotionQuery.matches) return;
-  if (window.innerWidth < EFFECTS_CONFIG.three.minViewportWidth) return;
+  if (window.innerWidth < EFFECTS_CONFIG.webgl.minViewportWidth) return;
 
   const container = document.getElementById('hero-canvas-container');
   const heroSection = document.getElementById('inicio');
   if (!container || !heroSection) return;
 
-  const { initHeroThree } = await import('./effects/three-hero.js');
-  if (reducedMotionQuery.matches || window.innerWidth < EFFECTS_CONFIG.three.minViewportWidth) {
+  const { initHeroWebGL } = await import('./effects/hero-webgl.js');
+  if (reducedMotionQuery.matches || window.innerWidth < EFFECTS_CONFIG.webgl.minViewportWidth) {
     return;
   }
 
-  disposeThree = initHeroThree(container, heroSection);
+  disposeWebGL = initHeroWebGL(container, heroSection);
 }
 
-const scheduleThree = () => {
+const scheduleWebGL = () => {
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(() => {
-      mountThreeIfEligible();
+      mountWebGLIfEligible();
     }, { timeout: 1000 });
   } else {
     window.setTimeout(() => {
-      mountThreeIfEligible();
+      mountWebGLIfEligible();
     }, 250);
   }
 };
 
-scheduleThree();
+scheduleWebGL();
 
 reducedMotionQuery.addEventListener('change', (event) => {
-  if (event.matches && disposeThree) {
-    disposeThree();
-    disposeThree = null;
+  if (event.matches && disposeWebGL) {
+    disposeWebGL();
+    disposeWebGL = null;
   } else if (!event.matches) {
-    mountThreeIfEligible();
+    mountWebGLIfEligible();
   }
 });

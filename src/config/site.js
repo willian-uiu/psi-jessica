@@ -20,11 +20,10 @@ export const SITE_CONFIG = {
 };
 
 /**
- * Parâmetros editáveis dos efeitos visuais (Three.js ambiental + GSAP editorial).
- * Centralizados aqui para facilitar ajustes finos de estética e intensidade.
+ * Parâmetros editáveis dos efeitos visuais (WebGL nativo leve + animações CSS/IO).
  */
 export const EFFECTS_CONFIG = {
-  three: {
+  webgl: {
     minViewportWidth: 768,
     particleCount: 38,
     waveOpacity: 0.42,
@@ -32,11 +31,7 @@ export const EFFECTS_CONFIG = {
     mouseLerp: 0.035,
     speed: 0.26,
   },
-  gsap: {
-    heroStagger: 0.12,
-    revealY: 24,
-    revealDuration: 0.9,
-    cardStagger: 0.1,
-    imageZoomFrom: 1.05,
+  motion: {
+    staggerStepMs: 85,
   },
 };

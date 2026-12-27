@@ -31,12 +31,10 @@
     content="Psicoterapia online em Terapia Cognitivo-Comportamental (TCC). CRP 13/11854.">
   <meta name="twitter:image" content="https://jessicalvespsi.com/assets/og-image.jpg">
 
-  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <!-- Preload da imagem LCP do Hero (WebP responsivo) -->
+  <link rel="preload" as="image" type="image/webp"
+    imagesrcset="/assets/perfil-480.webp 480w, /assets/perfil.webp 840w"
+    imagesizes="(max-width: 640px) 90vw, 400px" fetchpriority="high">
 
   <!-- Dados Estruturados (Schema.org) -->
   <script type="application/ld+json">
@@ -225,9 +223,12 @@
               <div class="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-[2rem] border border-taupe/35 pointer-events-none"
                 aria-hidden="true"></div>
 
-              <figure data-image-reveal
+              <figure data-image-reveal data-hero-image
                 class="relative rounded-[2rem] overflow-hidden shadow-editorial bg-stone-soft aspect-[4/5] border border-stone-border">
-                <img src="/assets/perfil.webp" alt="Retrato da psicóloga clínica Jéssica Alves da Costa"
+                <img src="/assets/perfil.webp"
+                  srcset="/assets/perfil-480.webp 480w, /assets/perfil.webp 840w"
+                  sizes="(max-width: 640px) 90vw, 400px"
+                  alt="Retrato da psicóloga clínica Jéssica Alves da Costa"
                   fetchpriority="high" decoding="async" width="840" height="1050"
                   class="w-full h-full object-cover object-[35%_22%]" data-image-zoom>
               </figure>
@@ -248,7 +249,7 @@
     </section>
 
     <!-- SEÇÃO 2: ACOLHIMENTO & FRENTES CLÍNICAS (STONE SOFT) -->
-    <section id="acolhimento" class="py-24 md:py-32 bg-stone-soft stone-wash px-5 sm:px-8">
+    <section id="acolhimento" class="section-defer py-24 md:py-32 bg-stone-soft stone-wash px-5 sm:px-8">
       <div class="container mx-auto max-w-6xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <!-- Texto empático -->
@@ -313,7 +314,7 @@
     </section>
 
     <!-- SEÇÃO 3: O PROCESSO TERAPÊUTICO (FAIXA ESCURA CACAU-CARVÃO) -->
-    <section id="processo" class="py-24 md:py-32 bg-cocoa text-light-ink px-5 sm:px-8">
+    <section id="processo" class="section-defer py-24 md:py-32 bg-cocoa text-light-ink px-5 sm:px-8">
       <div class="container mx-auto max-w-6xl">
         <div class="max-w-2xl mb-14" data-reveal-section>
           <span class="section-eyebrow-light">Processo Terapêutico</span>
@@ -412,7 +413,7 @@
     </section>
 
     <!-- SEÇÃO 4: SOBRE A PROFISSIONAL (STONE + PERFIL.WEBP EXCLUSIVO EM MOLDURA 3:4 LIMPA) -->
-    <section id="sobre" class="py-24 md:py-32 bg-stone stone-wash px-5 sm:px-8">
+    <section id="sobre" class="section-defer py-24 md:py-32 bg-stone stone-wash px-5 sm:px-8">
       <div class="container mx-auto max-w-6xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <!-- Retrato exclusivo em plano editorial na poltrona (sem texto sobreposto) -->
@@ -423,6 +424,8 @@
               <figure data-image-reveal
                 class="relative rounded-3xl overflow-hidden shadow-editorial bg-stone-soft aspect-[3/4] border border-stone-border">
                 <img src="/assets/perfil.webp"
+                  srcset="/assets/perfil-480.webp 480w, /assets/perfil.webp 840w"
+                  sizes="(max-width: 640px) 90vw, 400px"
                   alt="Retrato da psicóloga clínica Jéssica Alves da Costa sentada em poltrona com detalhes em madeira nogueira"
                   loading="lazy" decoding="async" width="840" height="1120"
                   class="w-full h-full object-cover object-[42%_34%]" data-image-zoom>
@@ -489,7 +492,7 @@
     </section>
 
     <!-- SEÇÃO 5: COMO FUNCIONA & DÚVIDAS FREQUENTES (STONE SOFT) -->
-    <section id="como-funciona" class="py-24 md:py-32 bg-stone-soft px-5 sm:px-8">
+    <section id="como-funciona" class="section-defer py-24 md:py-32 bg-stone-soft px-5 sm:px-8">
       <div class="container mx-auto max-w-6xl">
         <!-- Jornada em 3 etapas -->
         <div class="max-w-2xl mb-12" data-reveal-section>
@@ -652,7 +655,7 @@
     </section>
 
     <!-- SEÇÃO 6: CONVITE AO CONTATO (STONE) -->
-    <section id="contato" class="py-24 md:py-32 bg-stone stone-wash px-5 sm:px-8">
+    <section id="contato" class="section-defer py-24 md:py-32 bg-stone stone-wash px-5 sm:px-8">
       <div class="container mx-auto max-w-4xl" data-reveal-section>
         <div
           class="relative overflow-hidden rounded-[2rem] bg-stone-soft/90 border border-stone-border shadow-editorial px-7 py-12 sm:px-14 sm:py-16 text-center">
@@ -697,7 +700,12 @@
           <a href="https://www.instagram.com/jessicalves.psi" data-link="instagram" target="_blank"
             rel="noopener noreferrer" aria-label="Instagram da psicóloga Jéssica Alves da Costa (abre em nova aba)"
             class="focus-on-dark inline-flex items-center gap-2 text-light-ink hover:text-light-muted transition-colors">
-            <img src="/assets/instagram.svg" width="18" height="18" alt="" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"
+              aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
             <span>@jessicalves.psi</span>
           </a>
 

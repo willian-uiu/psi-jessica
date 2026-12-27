@@ -1,17 +1,11 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EFFECTS_CONFIG } from '../config/site.js';
 
-gsap.registerPlugin(ScrollTrigger);
-
 /**
- * Coreografia editorial GSAP + ScrollTrigger (sem scroll hijacking)
- * com suporte nativo a prefers-reduced-motion (WCAG 2.2 AA).
+ * Coreografia editorial em CSS nativo + IntersectionObserver + scroll RAF (~1 KB gzip),
+ * sem GSAP e respeitando integralmente prefers-reduced-motion (WCAG 2.2 AA).
  */
 export function initAnimations() {
-  const cfg = EFFECTS_CONFIG.gsap;
-
-  // 1. Scrollspy da navegação (ativo mesmo em movimento reduzido)
+  // 1. Scrollspy via IntersectionObserver (zero leitura de layout no scroll)
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const sections = Array.from(document.querySelectorAll('main section[id]'));
 
@@ -19,154 +13,79 @@ export function initAnimations() {
     navLinks.forEach((link) => {
       const isMatch = link.getAttribute('href') === `#${sectionId}`;
       link.classList.toggle('active', isMatch);
-      if (isMatch) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
+      if (isMatch) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   };
 
-  sections.forEach((section) => {
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top 42%',
-      end: 'bottom 42%',
-      onEnter: () => setActiveNav(section.id),
-      onEnterBack: () => setActiveNav(section.id),
-    });
-  });
-
-  // 2. Barra fina de progresso de leitura no header
-  const progressBar = document.getElementById('reading-progress');
-  if (progressBar) {
-    gsap.to(progressBar, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
+  if (sections.length && 'IntersectionObserver' in window) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveNav(entry.target.id);
+        });
       },
-    });
+      { rootMargin: '-40% 0px -48% 0px', threshold: 0 }
+    );
+    sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  // 3. Animações editoriais condicionadas a prefers-reduced-motion: no-preference
-  const mm = gsap.matchMedia();
+  // 2. Barra fina de progresso de leitura via rAF passivo
+  const progressBar = document.getElementById('reading-progress');
+  let rafScheduled = false;
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // Entrada coreografada do Split Hero (linhas mascaradas + elementos de apoio)
-    const heroLines = document.querySelectorAll('[data-hero-line]');
-    const heroItems = document.querySelectorAll('[data-hero-reveal]');
+  const updateProgress = () => {
+    rafScheduled = false;
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
 
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-    if (heroLines.length) {
-      heroTl.from(heroLines, {
-        yPercent: 105,
-        duration: 0.95,
-        stagger: 0.1,
-        clearProps: 'transform',
-      });
+  const onScroll = () => {
+    if (!rafScheduled) {
+      rafScheduled = true;
+      window.requestAnimationFrame(updateProgress);
     }
+  };
 
-    if (heroItems.length) {
-      heroTl.from(
-        heroItems,
-        {
-          y: 18,
-          opacity: 0,
-          duration: 0.75,
-          stagger: cfg.heroStagger,
-          clearProps: 'transform,opacity',
-        },
-        heroLines.length ? '-=0.55' : 0
-      );
-    }
+  updateProgress();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
 
-    // Revelação orgânica de imagens (clip-path suave + leve zoom-out)
-    document.querySelectorAll('[data-image-reveal]').forEach((figure) => {
-      const img = figure.querySelector('[data-image-zoom]');
-      const isInHero = Boolean(figure.closest('#inicio'));
+  // 3. Revelação editorial abaixo da dobra (respeitando prefers-reduced-motion)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
 
-      const imgTl = gsap.timeline(
-        isInHero
-          ? { delay: 0.18 }
-          : {
-              scrollTrigger: {
-                trigger: figure,
-                start: 'top 82%',
-                once: true,
-              },
-            }
-      );
-
-      imgTl.fromTo(
-        figure,
-        { clipPath: 'inset(6% 0% 0% 0%)', opacity: 0.2 },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          opacity: 1,
-          duration: 1.05,
-          ease: 'power2.out',
-          clearProps: 'clipPath,opacity',
-        }
-      );
-
-      if (img) {
-        imgTl.fromTo(
-          img,
-          { scale: cfg.imageZoomFrom },
-          {
-            scale: 1,
-            duration: 1.2,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          },
-          '<'
-        );
-      }
-    });
-
-    // Revelação de blocos editoriais
-    document.querySelectorAll('[data-reveal-section]').forEach((el) => {
-      gsap.from(el, {
-        y: cfg.revealY,
-        opacity: 0,
-        duration: cfg.revealDuration,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 84%',
-          once: true,
-        },
-      });
-    });
-
-    // Stagger refinado em listas e grades de cartões
+    // Aplica delays escalonados para grupos de cards
     document.querySelectorAll('[data-stagger-group]').forEach((group) => {
       const items = group.querySelectorAll('[data-stagger-item]');
-      if (!items.length) return;
-
-      gsap.from(items, {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: cfg.cardStagger,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 82%',
-          once: true,
-        },
+      items.forEach((item, index) => {
+        item.style.setProperty('--reveal-delay', `${index * EFFECTS_CONFIG.motion.staggerStepMs}ms`);
       });
     });
-  });
+
+    const revealTargets = document.querySelectorAll(
+      '[data-reveal-section], [data-stagger-item], [data-image-reveal]:not([data-hero-image])'
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
 
   return {
-    refresh: () => ScrollTrigger.refresh(),
+    refresh: updateProgress,
   };
 }
