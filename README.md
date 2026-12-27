@@ -7,7 +7,7 @@ Site institucional estático em direção **Editorial Orgânica (*Stone & Noguei
 - **Vite 6** + **Tailwind CSS 3** (compilado, sem Play CDN)
 - **Paleta *Stone & Nogueira*** (extraída do retrato oficial `perfil.webp` e da marca): pedra/porcelana `#F6F4F1`, pedra suave `#ECE8E2`, cacau-carvão `#241F1D`/`#1D1917`, acento único em nogueira `#6E4F3F` (contraste 7,36:1 com branco) e detalhes em taupe `#9A8478`
 - **Tipografia**: `Playfair Display` (títulos) + `Plus Jakarta Sans` (corpo e UI)
-- **Three.js** carregado sob demanda (lazy-loaded apenas em desktop `>= 768px` sem redução de movimento): escultura orgânica 3D em ritmo de respiração no Split Hero com fallback leve em SVG/CSS no mobile e em `prefers-reduced-motion`
+- **Three.js** carregado sob demanda (lazy-loaded apenas em desktop `>= 768px` sem redução de movimento): camada ambiental sutil de ondas orgânicas e partículas na paleta *Stone & Nogueira* atrás do Split Hero com o retrato oficial
 - **GSAP + ScrollTrigger**: revelação mascarada de títulos, revelação de imagem em **Sobre Mim**, barra de progresso de leitura e scrollspy — sem *scroll hijacking* e respeitando `prefers-reduced-motion`
 - **Conformidade CFP**: Resolução CFP nº 010/2005 (Art. 20), Nota Técnica CFP nº 1/2022 e Resolução CFP nº 09/2024
 

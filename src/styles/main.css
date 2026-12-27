@@ -210,15 +210,6 @@
   }
 }
 
-/* Transição suave do fallback SVG/CSS para a escultura WebGL no Hero */
-#hero-sculpture-fallback {
-  transition: opacity 0.8s ease;
-}
-
-#hero-sculpture-stage.three-ready #hero-sculpture-fallback {
-  opacity: 0;
-}
-
 /* Máscara editorial de revelação para títulos */
 .reveal-mask {
   overflow: hidden;

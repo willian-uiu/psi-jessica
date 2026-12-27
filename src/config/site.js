@@ -20,18 +20,17 @@ export const SITE_CONFIG = {
 };
 
 /**
- * Parâmetros editáveis dos efeitos visuais (Escultura 3D Three.js + GSAP editorial).
+ * Parâmetros editáveis dos efeitos visuais (Three.js ambiental + GSAP editorial).
  * Centralizados aqui para facilitar ajustes finos de estética e intensidade.
  */
 export const EFFECTS_CONFIG = {
   three: {
     minViewportWidth: 768,
-    breathingSpeed: 0.42,
-    distortionStrength: 0.18,
-    mouseTilt: 0.28,
-    mouseLerp: 0.045,
-    particleCount: 28,
-    ringOpacity: 0.28,
+    particleCount: 38,
+    waveOpacity: 0.42,
+    particleOpacity: 0.3,
+    mouseLerp: 0.035,
+    speed: 0.26,
   },
   gsap: {
     heroStagger: 0.12,

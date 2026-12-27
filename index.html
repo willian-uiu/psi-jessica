@@ -144,8 +144,11 @@
   </header>
 
   <main id="conteudo-principal">
-    <!-- SEÇÃO 1: SPLIT HERO ASSIMÉTRICO + ESCULTURA ORGÂNICA 3D (STONE & NOGUEIRA) -->
+    <!-- SEÇÃO 1: SPLIT HERO ASSIMÉTRICO + RETRATO + THREE.JS AMBIENTAL SUTIL -->
     <section id="inicio" class="relative min-h-[92vh] flex items-center bg-stone stone-wash pt-28 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+      <!-- Camada ambiental Three.js sutil ao fundo (NormalBlending, desktop >= 768px) -->
+      <div id="hero-canvas-container" class="absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
       <div class="container relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <!-- Coluna Editorial (Esquerda) -->
@@ -216,38 +219,28 @@
             </div>
           </div>
 
-          <!-- Coluna Visual Escultural (Direita — Escultura Orgânica 3D em Three.js + fallback SVG/CSS) -->
-          <div class="lg:col-span-5 flex items-center justify-center">
-            <div id="hero-sculpture-stage"
-              class="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px] aspect-square flex items-center justify-center"
-              aria-hidden="true">
-              <!-- Fallback orgânico leve em CSS/SVG (instantâneo no mobile e em reduced-motion) -->
-              <div id="hero-sculpture-fallback" class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <svg viewBox="0 0 400 400" class="w-full h-full" fill="none">
-                  <defs>
-                    <radialGradient id="stoneOrbGrad" cx="38%" cy="34%" r="64%">
-                      <stop offset="0%" stop-color="#FAF8F5" />
-                      <stop offset="48%" stop-color="#D4C6BC" />
-                      <stop offset="100%" stop-color="#7B5C4B" stop-opacity="0.92" />
-                    </radialGradient>
-                    <radialGradient id="stoneHaloGrad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#9A8478" stop-opacity="0.22" />
-                      <stop offset="100%" stop-color="#F6F4F1" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="200" cy="200" r="185" fill="url(#stoneHaloGrad)" />
-                  <ellipse cx="200" cy="200" rx="162" ry="74" transform="rotate(-24 200 200)" stroke="#9A8478"
-                    stroke-opacity="0.34" stroke-width="1" />
-                  <ellipse cx="200" cy="200" rx="176" ry="62" transform="rotate(28 200 200)" stroke="#6E4F3F"
-                    stroke-opacity="0.24" stroke-width="1" />
-                  <path
-                    d="M204 82C264 80 318 128 318 192C318 258 272 316 206 318C136 320 82 268 84 198C86 128 144 84 204 82Z"
-                    fill="url(#stoneOrbGrad)" />
-                </svg>
-              </div>
+          <!-- Coluna Fotográfica Editorial (Direita — Retrato da Jéssica em enquadramento próximo) -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[360px] sm:max-w-[400px]">
+              <div class="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-[2rem] border border-taupe/35 pointer-events-none"
+                aria-hidden="true"></div>
 
-              <!-- Canvas Three.js montado de forma assíncrona em desktop >= 768px -->
-              <div id="hero-canvas-container" class="absolute inset-0 pointer-events-none"></div>
+              <figure data-image-reveal
+                class="relative rounded-[2rem] overflow-hidden shadow-editorial bg-stone-soft aspect-[4/5] border border-stone-border">
+                <img src="/assets/perfil.webp" alt="Retrato da psicóloga clínica Jéssica Alves da Costa"
+                  fetchpriority="high" decoding="async" width="840" height="1050"
+                  class="w-full h-full object-cover object-[35%_22%]" data-image-zoom>
+              </figure>
+
+              <!-- Selo discreto abaixo/lateral fora do rosto -->
+              <div data-hero-reveal
+                class="hidden sm:flex items-center gap-3 absolute -left-7 bottom-7 bg-stone/95 backdrop-blur-md border border-stone-border rounded-2xl px-4 py-3 shadow-card">
+                <span class="w-2.5 h-2.5 rounded-full bg-walnut shrink-0" aria-hidden="true"></span>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-ink leading-tight">Jéssica Alves da Costa</p>
+                  <p class="text-[11px] text-muted mt-0.5">Psicóloga Clínica • CRP 13/11854</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
