@@ -6,7 +6,7 @@ import { initInteractions } from './ui/interactions.js';
 const animations = initAnimations();
 initInteractions({ onLayoutChange: animations.refresh });
 
-// Carregamento assíncrono do Three.js apenas em desktop e quando movimento não está reduzido
+// Carregamento assíncrono da escultura 3D em Three.js apenas em desktop sem redução de movimento
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let disposeThree = null;
 
@@ -15,27 +15,36 @@ async function mountThreeIfEligible() {
   if (reducedMotionQuery.matches) return;
   if (window.innerWidth < EFFECTS_CONFIG.three.minViewportWidth) return;
 
-  const container = document.getElementById('hero-canvas-container');
+  const stage = document.getElementById('hero-sculpture-stage');
+  const canvasHost = document.getElementById('hero-canvas-container');
   const heroSection = document.getElementById('inicio');
-  if (!container || !heroSection) return;
+  if (!stage || !canvasHost || !heroSection) return;
 
   const { initHeroThree } = await import('./effects/three-hero.js');
-  // Revalida condições após o download assíncrono do chunk
   if (reducedMotionQuery.matches || window.innerWidth < EFFECTS_CONFIG.three.minViewportWidth) {
     return;
   }
-  disposeThree = initHeroThree(container, heroSection);
+
+  const rawDispose = initHeroThree(canvasHost, heroSection);
+  if (canvasHost.querySelector('canvas')) {
+    stage.classList.add('three-ready');
+  }
+
+  disposeThree = () => {
+    rawDispose();
+    stage.classList.remove('three-ready');
+  };
 }
 
 const scheduleThree = () => {
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(() => {
       mountThreeIfEligible();
-    }, { timeout: 1200 });
+    }, { timeout: 900 });
   } else {
     window.setTimeout(() => {
       mountThreeIfEligible();
-    }, 300);
+    }, 200);
   }
 };
 

@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --color-linen: #f7f3ec;
-  --color-ivory: #ede6da;
-  --color-sand: #dfd4c4;
-  --color-espresso: #3b2b20;
-  --color-espresso-deep: #2e2118;
-  --color-ink: #2c2119;
-  --color-muted: #5a4e42;
-  --color-terracotta: #875f45;
-  --color-terracotta-dark: #7a533a;
-  --color-slate-cta: #4a6680;
+  --color-stone: #f6f4f1;
+  --color-stone-soft: #ece8e2;
+  --color-stone-border: #ddd6ce;
+  --color-cocoa: #241f1d;
+  --color-cocoa-deep: #1d1917;
+  --color-ink: #1f1b19;
+  --color-muted: #574f49;
+  --color-walnut: #6e4f3f;
+  --color-walnut-hover: #573d30;
+  --color-taupe: #9a8478;
 
   --font-primary: 'Playfair Display', Georgia, serif;
   --font-secondary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -26,7 +26,7 @@
 
   body {
     font-family: var(--font-secondary);
-    background-color: var(--color-linen);
+    background-color: var(--color-stone);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -41,7 +41,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-terracotta-dark);
+    outline: 2px solid var(--color-walnut);
     outline-offset: 3px;
     border-radius: 0.375rem;
   }
@@ -49,21 +49,21 @@
 
 @layer components {
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-espresso-deep focus:text-light-ink focus:px-4 focus:py-2 focus:rounded-md focus:font-semibold focus:shadow-lg;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-cocoa-deep focus:text-light-ink focus:px-4 focus:py-2 focus:rounded-md focus:font-semibold focus:shadow-lg;
   }
 
   /* Header fino translúcido que compacta suavemente ao rolar */
   #main-header {
-    background-color: rgba(247, 243, 236, 0.78);
+    background-color: rgba(246, 244, 241, 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(44, 33, 25, 0.06);
+    border-bottom: 1px solid rgba(31, 27, 25, 0.06);
     transition: background-color 0.35s ease, box-shadow 0.35s ease;
   }
 
   #main-header.scrolled {
-    background-color: rgba(247, 243, 236, 0.94);
-    box-shadow: 0 10px 28px -18px rgba(44, 33, 25, 0.22);
+    background-color: rgba(246, 244, 241, 0.95);
+    box-shadow: 0 10px 28px -18px rgba(31, 27, 25, 0.18);
   }
 
   #header-inner {
@@ -90,7 +90,7 @@
     left: 0;
     width: 100%;
     height: 1.5px;
-    background-color: var(--color-terracotta-dark);
+    background-color: var(--color-walnut);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -105,14 +105,14 @@
     @apply text-ink font-semibold;
   }
 
-  /* Eyebrows e botões */
+  /* Eyebrows e botões unificados em Nogueira (#6E4F3F) */
   .section-eyebrow {
-    @apply inline-flex items-center gap-3 text-xs font-secondary font-bold uppercase tracking-[0.22em] text-terracotta-dark mb-4;
+    @apply inline-flex items-center gap-3 text-xs font-secondary font-bold uppercase tracking-[0.22em] text-walnut mb-4;
   }
 
   .section-eyebrow::before {
     content: '';
-    @apply w-6 h-px bg-terracotta-dark/60;
+    @apply w-6 h-px bg-walnut/55;
   }
 
   .section-eyebrow-light {
@@ -121,59 +121,55 @@
 
   .section-eyebrow-light::before {
     content: '';
-    @apply w-6 h-px bg-light-muted/60;
+    @apply w-6 h-px bg-light-muted/55;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 bg-terracotta text-white font-secondary font-semibold py-3.5 px-7 rounded-full shadow-card hover:bg-terracotta-hover hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
+    @apply inline-flex items-center justify-center gap-2.5 bg-walnut text-white font-secondary font-semibold py-3.5 px-7 rounded-full shadow-card hover:bg-walnut-hover hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-ink/25 text-ink font-secondary font-semibold py-3.5 px-7 rounded-full hover:border-terracotta-dark hover:bg-ivory/70 hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-ink/20 text-ink font-secondary font-semibold py-3.5 px-7 rounded-full hover:border-walnut hover:bg-stone-soft/80 hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
   }
 
-  .btn-slate {
-    @apply inline-flex items-center justify-center gap-2.5 bg-slate-cta text-white font-secondary font-semibold py-3.5 px-7 rounded-full shadow-card hover:bg-slate-cta-hover hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
-  }
-
-  /* Cartões escuros da faixa espresso (Processo Terapêutico) */
+  /* Cartões escuros da faixa cacau-carvão (Processo Terapêutico) */
   .pillar-card {
-    @apply relative rounded-2xl p-7 sm:p-8 border border-light-ink/[0.12] bg-light-ink/[0.04] backdrop-blur-sm transition-all duration-300;
+    @apply relative rounded-2xl p-7 sm:p-8 border border-light-ink/[0.10] bg-light-ink/[0.03] backdrop-blur-sm transition-all duration-300;
   }
 
   .pillar-card:hover {
-    @apply bg-light-ink/[0.08] border-light-muted/30 -translate-y-1;
+    @apply bg-light-ink/[0.06] border-taupe/40 -translate-y-1;
   }
 
   /* Cartões de etapa (Como Funciona) */
   .step-card {
-    @apply relative rounded-2xl p-7 bg-linen/90 border border-ink/10 shadow-card transition-all duration-300;
+    @apply relative rounded-2xl p-7 bg-stone/95 border border-stone-border shadow-card transition-all duration-300;
   }
 
   .step-card:hover {
-    @apply border-terracotta/30 -translate-y-0.5 shadow-editorial;
+    @apply border-taupe/60 -translate-y-0.5 shadow-editorial;
   }
 
   /* Tags editoriais de demandas clínicas */
   .demand-pill {
-    @apply flex items-center justify-between gap-3 py-3.5 px-5 rounded-xl bg-linen/85 border border-ink/10 text-ink font-secondary text-sm sm:text-base font-medium transition-colors duration-200 hover:border-terracotta/35;
+    @apply flex items-center justify-between gap-3 py-3.5 px-5 rounded-xl bg-stone/90 border border-stone-border text-ink font-secondary text-sm sm:text-base font-medium transition-colors duration-200 hover:border-taupe;
   }
 
   /* Acordeão acessível do FAQ */
   .faq-item {
-    @apply rounded-2xl bg-linen/90 border border-ink/10 shadow-card overflow-hidden transition-colors duration-300;
+    @apply rounded-2xl bg-stone/95 border border-stone-border shadow-card overflow-hidden transition-colors duration-300;
   }
 
   .faq-item[data-open='true'] {
-    @apply border-terracotta/40;
+    @apply border-walnut/40;
   }
 
   .faq-trigger {
-    @apply w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-primary font-semibold text-lg md:text-xl text-ink hover:text-terracotta-dark transition-colors duration-200;
+    @apply w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-primary font-semibold text-lg md:text-xl text-ink hover:text-walnut transition-colors duration-200;
   }
 
   .faq-chevron {
-    @apply shrink-0 w-5 h-5 text-terracotta-dark transition-transform duration-300;
+    @apply shrink-0 w-5 h-5 text-walnut transition-transform duration-300;
   }
 
   .faq-item[data-open='true'] .faq-chevron {
@@ -196,12 +192,12 @@
 
   /* Foco visível em superfícies escuras */
   .focus-on-dark:focus-visible {
-    outline-color: #f7f3ec;
+    outline-color: #f6f4f1;
   }
 
   /* Botão flutuante discreto de WhatsApp pós-Hero */
   .floating-wa {
-    @apply fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-terracotta text-white font-secondary font-semibold text-sm py-3 px-4 sm:px-5 shadow-floating hover:bg-terracotta-hover transition-all duration-300;
+    @apply fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-walnut text-white font-secondary font-semibold text-sm py-3 px-4 sm:px-5 shadow-floating hover:bg-walnut-hover transition-all duration-300;
     opacity: 0;
     transform: translateY(14px) scale(0.96);
     pointer-events: none;
@@ -214,20 +210,29 @@
   }
 }
 
+/* Transição suave do fallback SVG/CSS para a escultura WebGL no Hero */
+#hero-sculpture-fallback {
+  transition: opacity 0.8s ease;
+}
+
+#hero-sculpture-stage.three-ready #hero-sculpture-fallback {
+  opacity: 0;
+}
+
 /* Máscara editorial de revelação para títulos */
 .reveal-mask {
   overflow: hidden;
   display: block;
 }
 
-/* Textura orgânica muito sutil sobre superfícies claras */
-.editorial-wash {
+/* Lavagem radial orgânica ultraleve na paleta Stone & Nogueira */
+.stone-wash {
   background-image: radial-gradient(
-      ellipse at 12% 15%,
-      rgba(135, 95, 69, 0.06),
-      transparent 50%
+      ellipse at 14% 18%,
+      rgba(154, 132, 120, 0.09),
+      transparent 48%
     ),
-    radial-gradient(ellipse at 88% 85%, rgba(74, 102, 128, 0.05), transparent 50%);
+    radial-gradient(ellipse at 86% 82%, rgba(110, 79, 63, 0.06), transparent 48%);
 }
 
 @media (prefers-reduced-motion: reduce) {
