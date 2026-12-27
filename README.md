@@ -47,5 +47,5 @@ Edite `src/config/site.js`:
 
 ## Deploy
 
-- **Cloudflare Pages**: conecte o repositório com comando de build `npm run build` e diretório de saída `dist` (`public/_headers` aplica cache imutável e headers de segurança automaticamente).
+- **Cloudflare Workers (Static Assets / Workers Builds)**: configurado em `wrangler.jsonc` (`assets.directory = "./dist"`, com suporte a `previews`). Em *Settings → Build*: Build command `npm run build`, Deploy command `npx wrangler deploy` e Non-production branch deploy command `npx wrangler preview` (`public/_headers` aplica cache imutável e headers de segurança automaticamente).
 - **GitHub Pages**: o workflow `.github/workflows/deploy.yml` publica `dist/` automaticamente ao fazer merge na `main` (selecione **GitHub Actions** como fonte em *Settings → Pages*).
