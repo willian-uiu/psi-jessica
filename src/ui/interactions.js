@@ -1,13 +1,21 @@
 import { SITE_CONFIG } from '../config/site.js';
 
+const THEME_STORAGE_KEY = 'psi-jessica-theme';
+
 /**
- * Inicializa links configuráveis, header compacto, menu mobile acessível,
- * acordeão de FAQ e botão flutuante discreto de WhatsApp pós-Hero.
+ * Inicializa links integrados ao agendamento-web, alternador de tema Claro/Escuro,
+ * header compacto, menu mobile acessível, acordeão de FAQ e WhatsApp flutuante pós-Hero.
  */
 export function initInteractions({ onLayoutChange } = {}) {
   // 1. Sincroniza links centralizados a partir de SITE_CONFIG
+  document.querySelectorAll('[data-cta="booking"]').forEach((el) => {
+    el.setAttribute('href', SITE_CONFIG.bookingUrl);
+  });
   document.querySelectorAll('[data-cta="whatsapp"]').forEach((el) => {
     el.setAttribute('href', SITE_CONFIG.whatsappUrl);
+  });
+  document.querySelectorAll('[data-link="privacy"]').forEach((el) => {
+    el.setAttribute('href', SITE_CONFIG.privacyUrl);
   });
   document.querySelectorAll('[data-link="instagram"]').forEach((el) => {
     el.setAttribute('href', SITE_CONFIG.instagramUrl);
@@ -16,13 +24,56 @@ export function initInteractions({ onLayoutChange } = {}) {
     el.setAttribute('href', SITE_CONFIG.lattesUrl);
   });
 
-  // 2. Ano dinâmico no rodapé
+  // 2. Alternador de tema Claro/Escuro (padrão do SO + persistência em localStorage)
+  const themeBtn = document.getElementById('theme-toggle');
+  const iconSun = document.getElementById('icon-theme-sun');
+  const iconMoon = document.getElementById('icon-theme-moon');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const applyTheme = (isDark) => {
+    document.documentElement.classList.toggle('dark', isDark);
+    iconSun?.classList.toggle('hidden', !isDark);
+    iconMoon?.classList.toggle('hidden', isDark);
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Ativar tema claro' : 'Ativar tema escuro');
+      themeBtn.setAttribute('title', isDark ? 'Ativar tema claro' : 'Ativar tema escuro');
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#16110f' : '#f7f3ec');
+    }
+  };
+
+  applyTheme(document.documentElement.classList.contains('dark'));
+
+  themeBtn?.addEventListener('click', () => {
+    const nextDark = !document.documentElement.classList.contains('dark');
+    applyTheme(nextDark);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light');
+    } catch {
+      // Ignora em navegação privada restrita
+    }
+  });
+
+  darkQuery.addEventListener('change', (event) => {
+    let saved = null;
+    try {
+      saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      saved = null;
+    }
+    if (!saved) applyTheme(event.matches);
+  });
+
+  // 3. Ano dinâmico no rodapé
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 3. Header fino que compacta suavemente ao rolar
+  // 4. Header fino que compacta suavemente ao rolar
   const header = document.getElementById('main-header');
   const updateHeader = () => {
     if (!header) return;
@@ -31,7 +82,7 @@ export function initInteractions({ onLayoutChange } = {}) {
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 
-  // 4. Menu Mobile acessível (fecha em clique de link, Escape e resize para desktop)
+  // 5. Menu Mobile acessível (fecha em clique de link, Escape e resize para desktop)
   const menuBtn = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('icon-menu-open');
@@ -54,7 +105,7 @@ export function initInteractions({ onLayoutChange } = {}) {
       setMenuOpen(!currentlyOpen);
     });
 
-    mobileMenu.querySelectorAll('.mobile-nav-link, [data-cta="whatsapp"]').forEach((link) => {
+    mobileMenu.querySelectorAll('.mobile-nav-link, [data-cta]').forEach((link) => {
       link.addEventListener('click', () => setMenuOpen(false));
     });
 
@@ -75,7 +126,7 @@ export function initInteractions({ onLayoutChange } = {}) {
     );
   }
 
-  // 5. Acordeão acessível do FAQ
+  // 6. Acordeão acessível do FAQ
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));
   faqItems.forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');
@@ -101,7 +152,7 @@ export function initInteractions({ onLayoutChange } = {}) {
     });
   });
 
-  // 6. Botão flutuante discreto de WhatsApp (aparece apenas após sair do Hero)
+  // 7. Botão flutuante discreto de WhatsApp (aparece apenas após sair do Hero)
   const floatingWa = document.getElementById('floating-whatsapp');
   const heroSection = document.getElementById('inicio');
   if (floatingWa) {

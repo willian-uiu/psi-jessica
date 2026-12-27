@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 // Injeta <link rel="preload" as="font"> automaticamente para as 2 fontes críticas do Hero
 function preloadCriticalFonts() {
   const criticalPatterns = [
-    /playfair-display-latin-600-normal.*\.woff2$/,
+    /fraunces-latin-600-normal.*\.woff2$/,
     /plus-jakarta-sans-latin-400-normal.*\.woff2$/,
   ];
 

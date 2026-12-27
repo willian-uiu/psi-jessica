@@ -9,13 +9,14 @@ const SILK_VERT = `
   }
 `;
 
-// Véus orgânicos sutis na paleta Stone & Nogueira atrás do Split Hero claro (#F6F4F1)
+// Véus orgânicos adaptados ao tema Claro (Linho/Areia/Sálvia) e Escuro (Expresso/Areia/Sálvia)
 const SILK_FRAG = `
   precision mediump float;
   uniform float uTime;
   uniform vec2 uMouse;
   uniform vec2 uResolution;
   uniform float uOpacity;
+  uniform float uDark;
   varying vec2 vUv;
 
   void main() {
@@ -32,14 +33,24 @@ const SILK_FRAG = `
     float mouseAura = exp(-distMouse * distMouse * 2.3);
     float edgeFade = 1.0 - smoothstep(0.28, 1.18, length(p * vec2(0.75, 0.95)));
 
-    vec3 cStone = vec3(0.894, 0.867, 0.835);
-    vec3 cTaupe = vec3(0.788, 0.725, 0.686);
-    vec3 cWalnut = vec3(0.549, 0.431, 0.365);
+    // Paleta Claro (agendamento-web: #e9e0d1, #d8c1a2, #2f5d47)
+    vec3 lBase = vec3(0.914, 0.878, 0.820);
+    vec3 lMid  = vec3(0.847, 0.757, 0.635);
+    vec3 lAcc  = vec3(0.184, 0.365, 0.278);
 
-    vec3 col = mix(cStone, cTaupe, smoothstep(0.22, 0.85, silk));
-    col = mix(col, cWalnut, clamp(mouseAura * 0.28, 0.0, 0.35));
+    // Paleta Escuro (agendamento-web .dark: #2b221d, #624b3a, #8fc4a6)
+    vec3 dBase = vec3(0.169, 0.133, 0.114);
+    vec3 dMid  = vec3(0.384, 0.294, 0.227);
+    vec3 dAcc  = vec3(0.561, 0.769, 0.651);
 
-    float alpha = (silk * 0.48 + mouseAura * 0.24) * edgeFade * uOpacity;
+    vec3 cBase = mix(lBase, dBase, uDark);
+    vec3 cMid  = mix(lMid, dMid, uDark);
+    vec3 cAcc  = mix(lAcc, dAcc, uDark);
+
+    vec3 col = mix(cBase, cMid, smoothstep(0.22, 0.85, silk));
+    col = mix(col, cAcc, clamp(mouseAura * 0.24, 0.0, 0.30));
+
+    float alpha = (silk * 0.46 + mouseAura * 0.24) * edgeFade * uOpacity * mix(1.0, 0.85, uDark);
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.36));
   }
 `;
@@ -69,13 +80,16 @@ const MOTES_VERT = `
 const MOTES_FRAG = `
   precision mediump float;
   uniform float uOpacity;
+  uniform float uDark;
   varying float vAlpha;
 
   void main() {
     float dist = length(gl_PointCoord - vec2(0.5));
     if (dist > 0.5) discard;
     float soft = smoothstep(0.5, 0.08, dist);
-    gl_FragColor = vec4(0.431, 0.310, 0.247, soft * soft * vAlpha * uOpacity);
+    // Café expresso (#4a2c19) no claro, areia suave (#d8c1a2) no escuro
+    vec3 col = mix(vec3(0.290, 0.173, 0.098), vec3(0.847, 0.757, 0.635), uDark);
+    gl_FragColor = vec4(col, soft * soft * vAlpha * uOpacity);
   }
 `;
 
@@ -110,8 +124,7 @@ function createProgram(gl, vertSrc, fragSrc) {
 }
 
 /**
- * Camada ambiental WebGL nativa leve (~1,5 KB gzip) sem dependência do Three.js.
- * Reproduz os véus orgânicos e partículas sutis da paleta Stone & Nogueira.
+ * Camada ambiental WebGL nativa leve (~2,5 KB gzip) sincronizada com o tema Claro/Escuro.
  */
 export function initHeroWebGL(container, sectionEl) {
   const cfg = EFFECTS_CONFIG.webgl;
@@ -148,12 +161,10 @@ export function initHeroWebGL(container, sectionEl) {
   };
   resizeCanvas();
 
-  // Buffer do plano fullscreen
   const quadBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
-  // Buffer das partículas (x, y, scale, phase intercalados)
   const count = cfg.particleCount;
   const moteData = new Float32Array(count * 4);
   for (let i = 0; i < count; i += 1) {
@@ -172,6 +183,7 @@ export function initHeroWebGL(container, sectionEl) {
     uMouse: gl.getUniformLocation(silkProg, 'uMouse'),
     uResolution: gl.getUniformLocation(silkProg, 'uResolution'),
     uOpacity: gl.getUniformLocation(silkProg, 'uOpacity'),
+    uDark: gl.getUniformLocation(silkProg, 'uDark'),
   };
 
   const mLoc = {
@@ -182,6 +194,7 @@ export function initHeroWebGL(container, sectionEl) {
     uMouse: gl.getUniformLocation(motesProg, 'uMouse'),
     uPixelRatio: gl.getUniformLocation(motesProg, 'uPixelRatio'),
     uOpacity: gl.getUniformLocation(motesProg, 'uOpacity'),
+    uDark: gl.getUniformLocation(motesProg, 'uDark'),
   };
 
   gl.enable(gl.BLEND);
@@ -192,11 +205,18 @@ export function initHeroWebGL(container, sectionEl) {
   let targetY = 0.5;
   let curX = 0.5;
   let curY = 0.5;
+  let isDark = document.documentElement.classList.contains('dark') ? 1 : 0;
+  let darkBlend = isDark;
   let rafId = null;
   let isVisible = true;
   let isDisposed = false;
   let lastTime = performance.now();
   let elapsed = 0;
+
+  const themeObserver = new MutationObserver(() => {
+    isDark = document.documentElement.classList.contains('dark') ? 1 : 0;
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
   const render = (now) => {
     if (isDisposed || !isVisible || document.hidden) {
@@ -210,10 +230,10 @@ export function initHeroWebGL(container, sectionEl) {
 
     curX += (targetX - curX) * cfg.mouseLerp;
     curY += (targetY - curY) * cfg.mouseLerp;
+    darkBlend += (isDark - darkBlend) * 0.08;
 
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    // 1. Véus orgânicos
     gl.useProgram(silkProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
     gl.enableVertexAttribArray(sLoc.aPos);
@@ -222,9 +242,9 @@ export function initHeroWebGL(container, sectionEl) {
     gl.uniform2f(sLoc.uMouse, curX, curY);
     gl.uniform2f(sLoc.uResolution, width, height);
     gl.uniform1f(sLoc.uOpacity, cfg.waveOpacity);
+    gl.uniform1f(sLoc.uDark, darkBlend);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    // 2. Partículas sutis em nogueira
     gl.useProgram(motesProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf);
     gl.enableVertexAttribArray(mLoc.aPos);
@@ -237,6 +257,7 @@ export function initHeroWebGL(container, sectionEl) {
     gl.uniform2f(mLoc.uMouse, curX, curY);
     gl.uniform1f(mLoc.uPixelRatio, dpr);
     gl.uniform1f(mLoc.uOpacity, cfg.particleOpacity);
+    gl.uniform1f(mLoc.uDark, darkBlend);
     gl.drawArrays(gl.POINTS, 0, count);
 
     rafId = window.requestAnimationFrame(render);
@@ -294,6 +315,7 @@ export function initHeroWebGL(container, sectionEl) {
     isDisposed = true;
     stop();
     observer.disconnect();
+    themeObserver.disconnect();
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVisibility);

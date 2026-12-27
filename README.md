@@ -1,16 +1,26 @@
 # Psicóloga Jéssica Alves da Costa — Landing Page
 
-Site institucional estático ultraleve em direção **Editorial Orgânica (*Stone & Nogueira*)** da psicóloga clínica **Jéssica Alves da Costa (CRP 13/11854)**, publicado em `https://jessicalvespsi.com`.
+Vitrine institucional estática ultraleve da psicóloga clínica **Jéssica Alves da Costa (CRP 13/11854)** (`https://jessicalvespsi.com`), unificada visual e funcionalmente ao sistema de agendamento online [`agendamentoPSI-C-`](https://github.com/willian-uiu/agendamentoPSI-C-).
+
+## Design System & Integração
+
+- **Paridade visual total com `agendamento-web`**:
+  - **Claro**: Linho quente (`#f7f3ec`), Papel (`#ffffff`), Superfície (`#f2ece1`), Café Expresso (`#4a2c19`) e Sálvia (`#2f5d47`).
+  - **Escuro (`.dark`)**: Expresso profundo (`#16110f`), Superfície (`#211a16`), Areia suave (`#d8c1a2`) e Sálvia clara (`#8fc4a6`), seguindo o SO por padrão + toggle no cabeçalho sem flash branco.
+  - **Tipografia**: `Fraunces` (títulos) + `Plus Jakarta Sans` (interface/corpo), auto-hospedadas em WOFF2 (`@fontsource`).
+  - **Marca personalizada**: assinaturas oficiais vetoriais da Jéssica (`logo_jessica_escuro.svg` no claro / `logo_branco.svg` no escuro e rodapé).
+- **Fluxo integrado ao `agendamentoPSI-C-`**:
+  - CTA principal (**Agendar consulta online**) direcionado para `SITE_CONFIG.bookingUrl` (`https://agendamento.jessicalvespsi.com`).
+  - Canal secundário + botão flutuante discreto para dúvidas via WhatsApp (`SITE_CONFIG.whatsappUrl`).
+  - Seções *Como Funciona* e *FAQ* alinhadas às regras reais do sistema (agenda pública em tempo real, Google + Pix, convite Google Agenda, reagendamento ≥ 2h, cancelamento ≥ 12h e link LGPD `/privacidade`), em conformidade com o CFP (Resolução nº 010/2005 Art. 20, Nota Técnica nº 1/2022 e Resolução nº 09/2024).
 
 ## Stack e Performance
 
 - **Vite 6** + **Tailwind CSS 3** (compilado, sem Play CDN)
 - **Zero bibliotecas pesadas em runtime**:
-  - **WebGL nativo leve (~1,5 KB gzip)** carregado sob demanda apenas em desktop `>= 768px` sem redução de movimento (véus orgânicos + partículas na paleta *Stone & Nogueira*, pausado via `IntersectionObserver`)
-  - **CSS nativo (GPU) + `IntersectionObserver` + scroll rAF** para revelação mascarada, zoom-out de imagem, stagger, scrollspy e barra de progresso de leitura — respeitando `prefers-reduced-motion`
-- **Fontes WOFF2 auto-hospedadas** (`@fontsource/playfair-display` e `@fontsource/plus-jakarta-sans`, apenas pesos usados, subset `latin` + preload automático das fontes críticas do Hero, zero requisição externa ao Google Fonts)
-- **LCP e assets otimizados**: WebP responsivo (`480w` mobile + `840w` desktop) com `<link rel="preload" as="image">`, logos 100% vetoriais enxutas, `content-visibility: auto` e `public/_headers` com cache imutável para o **Cloudflare Pages**
-- **Conformidade CFP e WCAG 2.2 AA**: Resolução CFP nº 010/2005 (Art. 20), Nota Técnica CFP nº 1/2022 e Resolução CFP nº 09/2024
+  - **WebGL nativo leve (~2,5 KB gzip)** carregado sob demanda apenas em desktop `>= 768px` sem redução de movimento e sincronizado com o tema Claro/Escuro
+  - **CSS nativo (GPU) + `IntersectionObserver` + scroll rAF** (sem GSAP, respeitando `prefers-reduced-motion`)
+- **LCP e assets otimizados**: WebP responsivo (`480w` mobile + `840w` desktop) com `<link rel="preload" as="image">`, preload automático das 2 fontes WOFF2 críticas do Hero, logos vetoriais puras, `content-visibility: auto` e `public/_headers` para o **Cloudflare Pages**.
 
 ## Desenvolvimento local
 
@@ -30,7 +40,8 @@ npm run preview
 
 Edite `src/config/site.js`:
 
-- `SITE_CONFIG.whatsappUrl`: link único de WhatsApp usado em todos os CTAs (substitua o encurtador por `https://wa.me/55...` antes de publicar).
+- `SITE_CONFIG.bookingUrl` / `privacyUrl`: URL do sistema `agendamentoPSI-C-` (padrão `https://agendamento.jessicalvespsi.com`).
+- `SITE_CONFIG.whatsappUrl`: link único de WhatsApp (substitua o encurtador por `https://wa.me/55...` antes do merge).
 - `SITE_CONFIG.showFloatingWhatsapp`: habilita (`true`) ou desabilita (`false`) o botão flutuante discreto de WhatsApp pós-Hero.
 - `EFFECTS_CONFIG.webgl` e `EFFECTS_CONFIG.motion`: opacidade, velocidade, partículas e ritmo de stagger.
 
