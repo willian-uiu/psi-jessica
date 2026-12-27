@@ -41,7 +41,7 @@ npm run preview
 Edite `src/config/site.js`:
 
 - `SITE_CONFIG.bookingUrl` / `privacyUrl`: URL do sistema `agendamentoPSI-C-` (padrão `https://agendamento.jessicalvespsi.com`).
-- `SITE_CONFIG.whatsappUrl`: link único de WhatsApp (substitua o encurtador por `https://wa.me/55...` antes do merge).
+- `SITE_CONFIG.whatsappUrl`: link direto de WhatsApp (`https://wa.me/...`) usado em todos os CTAs secundários.
 - `SITE_CONFIG.showFloatingWhatsapp`: habilita (`true`) ou desabilita (`false`) o botão flutuante discreto de WhatsApp pós-Hero.
 - `EFFECTS_CONFIG.webgl` e `EFFECTS_CONFIG.motion`: opacidade, velocidade, partículas e ritmo de stagger.
 
