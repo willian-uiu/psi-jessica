@@ -3,35 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --color-bg-body: #c9bcaa;
-  --color-bg-light: #e2ded2;
-  --color-bg-dark-accent: #c9bca9;
-  --color-bg-overlay: #3c2d20;
-  --color-bg-footer: #473426;
-
-  --color-text-body: #473426;
-  --color-text-light: #e2ded2;
-  --color-text-dark-base: #2f2e2c;
-  --color-text-secondary: #4e483a;
-  --color-text-bio: #35261b;
-
-  --color-cta-hero: #4a6680;
-  --color-cta-main: #875f45;
+  --color-linen: #f7f3ec;
+  --color-ivory: #ede6da;
+  --color-sand: #dfd4c4;
+  --color-espresso: #3b2b20;
+  --color-espresso-deep: #2e2118;
+  --color-ink: #2c2119;
+  --color-muted: #5a4e42;
+  --color-terracotta: #875f45;
+  --color-terracotta-dark: #7a533a;
+  --color-slate-cta: #4a6680;
 
   --font-primary: 'Playfair Display', Georgia, serif;
-  --font-secondary: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-secondary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.25rem;
   }
 
   body {
     font-family: var(--font-secondary);
-    background-color: var(--color-bg-body);
-    color: var(--color-text-body);
+    background-color: var(--color-linen);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -45,7 +41,7 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-cta-main);
+    outline: 2px solid var(--color-terracotta-dark);
     outline-offset: 3px;
     border-radius: 0.375rem;
   }
@@ -53,24 +49,38 @@
 
 @layer components {
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-footer focus:text-text-light focus:px-4 focus:py-2 focus:rounded-md focus:font-semibold focus:shadow-lg;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-espresso-deep focus:text-light-ink focus:px-4 focus:py-2 focus:rounded-md focus:font-semibold focus:shadow-lg;
   }
 
+  /* Header fino translúcido que compacta suavemente ao rolar */
   #main-header {
-    background-color: rgba(226, 222, 210, 0.86);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(71, 52, 38, 0.08);
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    background-color: rgba(247, 243, 236, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(44, 33, 25, 0.06);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
   }
 
   #main-header.scrolled {
-    background-color: rgba(226, 222, 210, 0.96);
-    box-shadow: 0 8px 24px -10px rgba(47, 46, 44, 0.16);
+    background-color: rgba(247, 243, 236, 0.94);
+    box-shadow: 0 10px 28px -18px rgba(44, 33, 25, 0.22);
+  }
+
+  #header-inner {
+    transition: height 0.35s ease;
+  }
+
+  #main-header.scrolled #header-inner {
+    height: 4rem;
+  }
+
+  #reading-progress {
+    transform-origin: left center;
+    transform: scaleX(0);
   }
 
   .nav-link {
-    @apply relative py-1 text-text-body font-medium transition-colors duration-300;
+    @apply relative py-1 text-sm font-medium text-muted hover:text-ink transition-colors duration-300;
   }
 
   .nav-link::after {
@@ -78,60 +88,92 @@
     position: absolute;
     bottom: -2px;
     left: 0;
-    width: 0;
-    height: 2px;
-    background-color: var(--color-cta-main);
-    transition: width 0.3s ease;
-  }
-
-  .nav-link:hover,
-  .nav-link.active {
-    color: var(--color-text-dark-base);
-  }
-
-  .nav-link.active {
-    @apply font-bold;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--color-terracotta-dark);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .nav-link:hover::after,
   .nav-link.active::after {
-    width: 100%;
+    transform: scaleX(1);
   }
 
-  .editorial-card {
-    @apply bg-light/95 rounded-2xl p-7 border border-text-body/10 shadow-soft transition-all duration-300;
+  .nav-link.active {
+    @apply text-ink font-semibold;
   }
 
-  .editorial-card:hover {
-    @apply shadow-elevated -translate-y-1 border-cta-main/30;
-  }
-
+  /* Eyebrows e botões */
   .section-eyebrow {
-    @apply inline-block text-xs md:text-sm font-secondary font-bold uppercase tracking-[0.2em] text-cta-main mb-3;
+    @apply inline-flex items-center gap-3 text-xs font-secondary font-bold uppercase tracking-[0.22em] text-terracotta-dark mb-4;
   }
 
-  .btn-cta-hero {
-    @apply inline-flex items-center justify-center gap-2 bg-cta-hero text-white font-secondary font-bold py-3.5 px-8 rounded-xl shadow-lg hover:bg-cta-hero-hover transition-all duration-300 text-base md:text-lg focus-visible:outline-white;
+  .section-eyebrow::before {
+    content: '';
+    @apply w-6 h-px bg-terracotta-dark/60;
   }
 
-  .btn-cta-main {
-    @apply inline-flex items-center justify-center gap-2 bg-cta-main text-white font-secondary font-bold py-3.5 px-8 rounded-xl shadow-md hover:bg-cta-main-hover transition-all duration-300;
+  .section-eyebrow-light {
+    @apply inline-flex items-center gap-3 text-xs font-secondary font-bold uppercase tracking-[0.22em] text-light-muted mb-4;
   }
 
+  .section-eyebrow-light::before {
+    content: '';
+    @apply w-6 h-px bg-light-muted/60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-terracotta text-white font-secondary font-semibold py-3.5 px-7 rounded-full shadow-card hover:bg-terracotta-hover hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent border border-ink/25 text-ink font-secondary font-semibold py-3.5 px-7 rounded-full hover:border-terracotta-dark hover:bg-ivory/70 hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
+  }
+
+  .btn-slate {
+    @apply inline-flex items-center justify-center gap-2.5 bg-slate-cta text-white font-secondary font-semibold py-3.5 px-7 rounded-full shadow-card hover:bg-slate-cta-hover hover:-translate-y-0.5 transition-all duration-300 text-sm sm:text-base;
+  }
+
+  /* Cartões escuros da faixa espresso (Processo Terapêutico) */
+  .pillar-card {
+    @apply relative rounded-2xl p-7 sm:p-8 border border-light-ink/[0.12] bg-light-ink/[0.04] backdrop-blur-sm transition-all duration-300;
+  }
+
+  .pillar-card:hover {
+    @apply bg-light-ink/[0.08] border-light-muted/30 -translate-y-1;
+  }
+
+  /* Cartões de etapa (Como Funciona) */
+  .step-card {
+    @apply relative rounded-2xl p-7 bg-linen/90 border border-ink/10 shadow-card transition-all duration-300;
+  }
+
+  .step-card:hover {
+    @apply border-terracotta/30 -translate-y-0.5 shadow-editorial;
+  }
+
+  /* Tags editoriais de demandas clínicas */
+  .demand-pill {
+    @apply flex items-center justify-between gap-3 py-3.5 px-5 rounded-xl bg-linen/85 border border-ink/10 text-ink font-secondary text-sm sm:text-base font-medium transition-colors duration-200 hover:border-terracotta/35;
+  }
+
+  /* Acordeão acessível do FAQ */
   .faq-item {
-    @apply bg-light/95 rounded-2xl border border-text-body/10 shadow-soft overflow-hidden transition-colors duration-300;
+    @apply rounded-2xl bg-linen/90 border border-ink/10 shadow-card overflow-hidden transition-colors duration-300;
   }
 
   .faq-item[data-open='true'] {
-    @apply border-cta-main/35;
+    @apply border-terracotta/40;
   }
 
   .faq-trigger {
-    @apply w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-primary font-bold text-lg md:text-xl text-text-dark-base hover:text-cta-main transition-colors duration-200;
+    @apply w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-primary font-semibold text-lg md:text-xl text-ink hover:text-terracotta-dark transition-colors duration-200;
   }
 
   .faq-chevron {
-    @apply shrink-0 w-5 h-5 text-cta-main transition-transform duration-300;
+    @apply shrink-0 w-5 h-5 text-terracotta-dark transition-transform duration-300;
   }
 
   .faq-item[data-open='true'] .faq-chevron {
@@ -152,19 +194,40 @@
     overflow: hidden;
   }
 
-  .hero-focus-light:focus-visible {
-    outline-color: #e2ded2;
+  /* Foco visível em superfícies escuras */
+  .focus-on-dark:focus-visible {
+    outline-color: #f7f3ec;
+  }
+
+  /* Botão flutuante discreto de WhatsApp pós-Hero */
+  .floating-wa {
+    @apply fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-terracotta text-white font-secondary font-semibold text-sm py-3 px-4 sm:px-5 shadow-floating hover:bg-terracotta-hover transition-all duration-300;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    pointer-events: none;
+  }
+
+  .floating-wa.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
   }
 }
 
-/* Textura sutil orgânica sobre seções alternadas */
-.bg-subtle-warm {
+/* Máscara editorial de revelação para títulos */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Textura orgânica muito sutil sobre superfícies claras */
+.editorial-wash {
   background-image: radial-gradient(
-      circle at 15% 20%,
-      rgba(135, 95, 69, 0.08),
-      transparent 45%
+      ellipse at 12% 15%,
+      rgba(135, 95, 69, 0.06),
+      transparent 50%
     ),
-    radial-gradient(circle at 85% 80%, rgba(74, 102, 128, 0.07), transparent 45%);
+    radial-gradient(ellipse at 88% 85%, rgba(74, 102, 128, 0.05), transparent 50%);
 }
 
 @media (prefers-reduced-motion: reduce) {

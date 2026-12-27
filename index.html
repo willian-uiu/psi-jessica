@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jéssica Alves da Costa | Psicóloga (CRP 13/11854) — Terapia Cognitivo-Comportamental</title>
+  <title>Jéssica Alves da Costa | Psicóloga Clínica (CRP 13/11854) — TCC</title>
   <meta name="description"
     content="Psicoterapia online com Jéssica Alves da Costa (CRP 13/11854), psicóloga clínica com atuação em Terapia Cognitivo-Comportamental (TCC). Atendimento ético, acolhedor e sigiloso.">
-  <meta name="theme-color" content="#473426">
+  <meta name="theme-color" content="#3B2B20">
   <link rel="canonical" href="https://jessicalvespsi.com/">
 
   <!-- Favicons -->
@@ -19,23 +19,23 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://jessicalvespsi.com/">
   <meta property="og:site_name" content="Psicóloga Jéssica Alves da Costa">
-  <meta property="og:title" content="Jéssica Alves da Costa | Psicóloga — Terapia Cognitivo-Comportamental">
+  <meta property="og:title" content="Jéssica Alves da Costa | Psicóloga Clínica — TCC">
   <meta property="og:description"
     content="Psicoterapia online com abordagem em Terapia Cognitivo-Comportamental (TCC). Atendimento acolhedor, ético e sigiloso. CRP 13/11854.">
   <meta property="og:image" content="https://jessicalvespsi.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jéssica Alves da Costa | Psicóloga — TCC">
+  <meta name="twitter:title" content="Jéssica Alves da Costa | Psicóloga Clínica — TCC">
   <meta name="twitter:description"
     content="Psicoterapia online em Terapia Cognitivo-Comportamental (TCC). CRP 13/11854.">
   <meta name="twitter:image" content="https://jessicalvespsi.com/assets/og-image.jpg">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
   <!-- Dados Estruturados (Schema.org) -->
@@ -58,397 +58,604 @@
   </script>
 </head>
 
-<body class="bg-body text-text-body selection:bg-cta-main/20 selection:text-text-dark-base">
+<body class="bg-linen text-ink selection:bg-terracotta/20 selection:text-ink">
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- HEADER / NAVEGAÇÃO -->
+  <!-- HEADER COMPACTO + BARRA DE PROGRESSO DE LEITURA -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50">
-    <nav class="container mx-auto max-w-6xl px-4 sm:px-6" aria-label="Navegação principal">
-      <div class="relative flex h-20 items-center justify-between">
-        <!-- Logo -->
+    <nav class="container mx-auto max-w-6xl px-5 sm:px-8" aria-label="Navegação principal">
+      <div id="header-inner" class="flex h-20 items-center justify-between">
+        <!-- Marca oficial -->
         <a href="#inicio" class="flex items-center gap-3 group" aria-label="Jéssica Alves — Ir para o início">
-          <img class="h-11 sm:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
-            src="/assets/logo_jessica_escuro.svg" alt="Logotipo Jéssica Alves Psicóloga" width="144" height="48">
+          <img class="h-10 sm:h-11 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
+            src="/assets/logo_jessica_escuro.svg" alt="Logotipo Jéssica Alves Psicóloga" width="132" height="44">
         </a>
 
         <!-- Links Desktop -->
-        <div class="hidden md:flex items-center gap-8 text-sm">
-          <a href="#beneficios" class="nav-link">Processo</a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#acolhimento" class="nav-link">Acolhimento</a>
+          <a href="#processo" class="nav-link">Processo</a>
           <a href="#sobre" class="nav-link">Sobre Mim</a>
           <a href="#como-funciona" class="nav-link">Como Funciona</a>
           <a href="#contato" class="nav-link">Contato</a>
         </div>
 
-        <!-- Ações Direita -->
+        <!-- CTA + Menu Mobile -->
         <div class="flex items-center gap-3">
           <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-2 bg-cta-main text-white font-secondary font-bold text-sm py-2.5 px-5 rounded-xl shadow-md hover:bg-cta-main-hover hover:-translate-y-0.5 transition-all duration-300">
-            Entrar em contato
+            class="hidden md:inline-flex items-center gap-2 rounded-full bg-terracotta text-white font-secondary font-semibold text-sm py-2.5 px-5 shadow-sm hover:bg-terracotta-hover hover:-translate-y-0.5 transition-all duration-300">
+            <span>Agendar conversa</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"
+              class="w-4 h-4">
+              <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </a>
 
-          <!-- Botão Menu Mobile -->
           <button type="button" id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false"
-            class="inline-flex md:hidden items-center justify-center rounded-lg p-2.5 text-text-body hover:bg-text-body/10 transition-colors">
+            class="inline-flex md:hidden items-center justify-center rounded-full p-2.5 text-ink hover:bg-ink/5 transition-colors">
             <span class="sr-only">Abrir menu de navegação</span>
-            <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               aria-hidden="true" class="w-6 h-6">
-              <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 7h16M4 12h16M4 17h12" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <svg id="icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            <svg id="icon-menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               aria-hidden="true" class="w-6 h-6 hidden">
-              <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
       </div>
 
       <!-- Menu Mobile -->
-      <div id="mobile-menu" hidden class="md:hidden border-t border-text-body/10 pb-5 pt-3">
+      <div id="mobile-menu" hidden class="md:hidden border-t border-ink/10 pb-6 pt-3">
         <div class="flex flex-col gap-1">
-          <a href="#beneficios"
-            class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-text-body hover:bg-text-body/5">
+          <a href="#acolhimento"
+            class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink hover:bg-ivory">
+            Acolhimento
+          </a>
+          <a href="#processo"
+            class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink hover:bg-ivory">
             Processo
           </a>
           <a href="#sobre"
-            class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-text-body hover:bg-text-body/5">
+            class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink hover:bg-ivory">
             Sobre Mim
           </a>
           <a href="#como-funciona"
-            class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-text-body hover:bg-text-body/5">
+            class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink hover:bg-ivory">
             Como Funciona
           </a>
           <a href="#contato"
-            class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-text-body hover:bg-text-body/5">
+            class="mobile-nav-link block rounded-xl px-3.5 py-2.5 text-base font-medium text-ink hover:bg-ivory">
             Contato
           </a>
           <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
-            class="mt-3 block text-center bg-cta-main text-white font-secondary font-bold py-3 px-6 rounded-xl shadow-md hover:bg-cta-main-hover transition-colors">
-            Entrar em contato
+            class="mt-3 btn-primary w-full justify-center">
+            Conversar pelo WhatsApp
           </a>
         </div>
       </div>
     </nav>
+
+    <!-- Barra fina de progresso de leitura (GSAP ScrollTrigger) -->
+    <div class="h-[2px] w-full bg-ink/5 overflow-hidden" aria-hidden="true">
+      <div id="reading-progress" class="h-full w-full bg-terracotta"></div>
+    </div>
   </header>
 
   <main id="conteudo-principal">
-    <!-- SEÇÃO 1: HERO -->
-    <section id="inicio"
-      class="relative min-h-screen flex items-center justify-center text-center text-white pt-28 pb-20 px-6 overflow-hidden">
-      <!-- Imagem de fundo otimizada + Parallax GSAP -->
-      <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <picture>
-          <source srcset="/assets/hero-bg.webp" type="image/webp">
-          <img src="/assets/hero-bg.jpg" alt="" data-hero-bg fetchpriority="high" decoding="async"
-            class="w-full h-[115%] -top-[7.5%] relative object-cover object-center scale-105">
-        </picture>
-        <div class="absolute inset-0 bg-gradient-to-b from-overlay/75 via-overlay/65 to-overlay/85"></div>
-      </div>
+    <!-- SEÇÃO 1: SPLIT HERO EDITORIAL -->
+    <section id="inicio" class="relative min-h-[94vh] flex items-center bg-linen pt-28 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+      <!-- Camada ambiental Three.js em fundo claro (NormalBlending, desktop >= 768px) -->
+      <div id="hero-canvas-container" class="absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
 
-      <!-- Camada ambiental Three.js (ondas orgânicas + partículas sutis em desktop) -->
-      <div id="hero-canvas-container" class="absolute inset-0 pointer-events-none z-[1]" aria-hidden="true"></div>
+      <div class="container relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Coluna Editorial (Esquerda) -->
+          <div class="lg:col-span-7 text-left">
+            <p data-hero-reveal class="section-eyebrow">
+              Psicóloga Clínica • TCC • CRP 13/11854
+            </p>
 
-      <div class="relative z-10 max-w-3xl mx-auto">
-        <div class="flex justify-center items-center mb-5" data-hero-reveal>
-          <img src="/assets/logo_branco.svg" alt="Logotipo branco Jéssica Alves Psicóloga"
-            class="h-16 sm:h-20 w-auto drop-shadow-md" width="180" height="80">
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold text-ink leading-[1.1] tracking-[-0.015em] mb-6">
+              <span class="reveal-mask">
+                <span class="block" data-hero-line>Um espaço ético e acolhedor</span>
+              </span>
+              <span class="reveal-mask">
+                <span class="block" data-hero-line>para cuidar da sua</span>
+              </span>
+              <span class="reveal-mask">
+                <span class="block italic font-medium text-terracotta-dark" data-hero-line>saúde emocional.</span>
+              </span>
+            </h1>
+
+            <p data-hero-reveal
+              class="text-base sm:text-lg text-muted max-w-xl leading-relaxed mb-9">
+              Quando pensamentos e emoções começam a pesar no dia a dia, a psicoterapia oferece um lugar seguro para
+              compreender sua história e construir novos caminhos com autonomia.
+            </p>
+
+            <div data-hero-reveal class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+              <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
+                class="btn-slate">
+                <span>Conversar pelo WhatsApp</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"
+                  class="w-4 h-4">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#como-funciona" class="btn-secondary">
+                Como funciona o atendimento
+              </a>
+            </div>
+
+            <!-- Credenciais discretas -->
+            <div data-hero-reveal
+              class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 border-t border-ink/10 text-xs sm:text-sm text-muted">
+              <span class="inline-flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-4 h-4 text-terracotta-dark">
+                  <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                Sigilo profissional garantido
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-4 h-4 text-terracotta-dark">
+                  <rect x="3" y="5" width="18" height="12" rx="2" />
+                  <path d="M8 21h8M12 17v4" stroke-linecap="round" />
+                </svg>
+                Atendimento 100% online
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-4 h-4 text-terracotta-dark">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Terapia Cognitivo-Comportamental
+              </span>
+            </div>
+          </div>
+
+          <!-- Coluna Fotográfica Editorial (Direita — Retrato real da Jéssica) -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[380px] sm:max-w-[420px]">
+              <!-- Arco decorativo deslocado -->
+              <div class="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-arch border border-terracotta/25 pointer-events-none"
+                aria-hidden="true"></div>
+
+              <!-- Moldura orgânica em arco com revelação GSAP -->
+              <figure data-image-reveal
+                class="relative rounded-arch overflow-hidden shadow-editorial bg-ivory aspect-[4/5]">
+                <img src="/assets/perfil.webp" alt="Retrato da psicóloga clínica Jéssica Alves da Costa"
+                  fetchpriority="high" decoding="async" width="840" height="1050"
+                  class="w-full h-full object-cover object-[35%_22%]" data-image-zoom>
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-espresso-deep/65 via-espresso-deep/20 to-transparent pointer-events-none"
+                  aria-hidden="true"></div>
+                <figcaption class="absolute bottom-5 left-6 right-6 text-light-ink">
+                  <p class="font-primary text-lg font-semibold leading-tight">Jéssica Alves da Costa</p>
+                  <p class="text-xs font-secondary text-light-muted tracking-wide mt-0.5">
+                    Psicóloga Clínica • CRP 13/11854
+                  </p>
+                </figcaption>
+              </figure>
+
+              <!-- Selo flutuante editorial -->
+              <div data-hero-reveal
+                class="hidden sm:flex items-center gap-3 absolute -left-8 bottom-14 bg-linen/95 backdrop-blur-md border border-ink/10 rounded-2xl px-4 py-3 shadow-card">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-ink leading-tight">Psicoterapia Online</p>
+                  <p class="text-[11px] text-muted mt-0.5">Abordagem TCC • Ética CFP</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <p data-hero-reveal
-          class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 text-xs sm:text-sm font-secondary font-semibold tracking-wider uppercase text-text-light mb-6">
-          Psicóloga Clínica • TCC • CRP 13/11854
-        </p>
-
-        <h1 data-hero-reveal
-          class="text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.15] tracking-tight mb-5 drop-shadow-sm">
-          Sente que seus pensamentos e emoções interferem na sua qualidade de vida?
-        </h1>
-
-        <p data-hero-reveal
-          class="text-lg sm:text-xl md:text-2xl text-text-light/95 font-secondary font-medium max-w-2xl mx-auto mb-9 leading-relaxed">
-          Chegou a hora de cuidar da sua saúde emocional e construir um novo rumo com acompanhamento psicológico.
-        </p>
-
-        <div data-hero-reveal class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
-            class="btn-cta-hero hero-focus-light w-full sm:w-auto">
-            Agendar uma conversa
-          </a>
-          <a href="#como-funciona"
-            class="hero-focus-light inline-flex items-center justify-center w-full sm:w-auto py-3.5 px-7 rounded-xl border border-white/40 bg-white/10 backdrop-blur-sm text-white font-secondary font-semibold text-base md:text-lg hover:bg-white/20 transition-all duration-300">
-            Como funciona
-          </a>
-        </div>
-      </div>
-
-      <!-- Indicador sutil de rolagem -->
-      <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 text-text-light/75"
-        aria-hidden="true">
-        <span class="text-[11px] uppercase tracking-[0.25em] font-secondary">Explorar</span>
-        <span class="w-px h-8 bg-gradient-to-b from-text-light/70 to-transparent"></span>
       </div>
     </section>
 
-    <!-- SEÇÃO 2: ACOLHIMENTO -->
-    <section id="acolhimento" class="py-24 md:py-32 bg-light bg-subtle-warm px-6">
-      <div class="container mx-auto max-w-3xl text-center" data-reveal-section>
-        <span class="section-eyebrow">Acolhimento</span>
-        <h2 class="text-3xl md:text-4xl lg:text-[2.6rem] font-bold text-text-body leading-tight mb-8">
-          Você não precisa passar por isso sozinho(a).
-        </h2>
-        <div class="text-lg md:text-xl text-text-secondary space-y-6 font-secondary leading-relaxed">
-          <p>
-            Lutar diariamente contra a própria mente é desafiador. As mudanças de humor que afastam as pessoas que você
-            ama, a ansiedade que paralisa e o desânimo que tira a cor do dia a dia não são sinais de fraqueza — são um
-            alerta de que merece cuidado.
-          </p>
-          <p class="font-semibold text-text-dark-base">
-            Por meio da psicoterapia, trabalhamos juntos para compreender esses padrões e construir, no seu ritmo, uma
-            vida mais equilibrada, consciente e com mais significado.
-          </p>
+    <!-- SEÇÃO 2: ACOLHIMENTO & FRENTES CLÍNICAS (MARFIM) -->
+    <section id="acolhimento" class="py-24 md:py-32 bg-ivory editorial-wash px-5 sm:px-8">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Texto empático -->
+          <div class="lg:col-span-6" data-reveal-section>
+            <span class="section-eyebrow">Acolhimento</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-ink leading-[1.15] mb-6">
+              Você não precisa atravessar isso sozinho(a).
+            </h2>
+            <div class="space-y-5 text-base sm:text-lg text-muted leading-relaxed">
+              <p>
+                Lutar diariamente contra a própria mente é exaustivo. As mudanças de humor que afastam quem você ama, a
+                ansiedade que paralisa e o desânimo que tira a cor da rotina não são sinais de fraqueza — são alertas de
+                que este momento pede escuta e cuidado.
+              </p>
+              <p class="text-ink font-medium">
+                Na psicoterapia, construímos juntos um espaço para compreender esses padrões emocionais e desenvolver
+                recursos práticos para uma vida mais consciente, equilibrada e alinhada aos seus valores.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista editorial de demandas trabalhadas -->
+          <div class="lg:col-span-6">
+            <div class="mb-5" data-reveal-section>
+              <h3 class="font-primary text-xl sm:text-2xl font-semibold text-ink">
+                Principais frentes trabalhadas na clínica
+              </h3>
+              <p class="text-sm text-muted mt-1">
+                Acompanhamento individual voltado às necessidades de cada pessoa, no seu tempo.
+              </p>
+            </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" data-stagger-group>
+              <li class="demand-pill" data-stagger-item>
+                <span>Ansiedade e sobrecarga</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">01</span>
+              </li>
+              <li class="demand-pill" data-stagger-item>
+                <span>Depressão e desânimo</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">02</span>
+              </li>
+              <li class="demand-pill" data-stagger-item>
+                <span>Regulação emocional</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">03</span>
+              </li>
+              <li class="demand-pill" data-stagger-item>
+                <span>Autoestima e autoconfiança</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">04</span>
+              </li>
+              <li class="demand-pill" data-stagger-item>
+                <span>Relacionamentos e limites</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">05</span>
+              </li>
+              <li class="demand-pill" data-stagger-item>
+                <span>Estresse e procrastinação</span>
+                <span class="text-xs text-terracotta-dark font-semibold" aria-hidden="true">06</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: PROCESSO TERAPÊUTICO -->
-    <section id="beneficios" class="py-24 md:py-32 bg-dark-accent px-6">
-      <div class="container mx-auto max-w-5xl">
-        <div class="text-center max-w-3xl mx-auto mb-14" data-reveal-section>
-          <span class="section-eyebrow">Processo Terapêutico</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-text-body leading-tight">
-            O que trabalhamos no processo terapêutico
+    <!-- SEÇÃO 3: O PROCESSO TERAPÊUTICO (FAIXA ESCURA ESPRESSO) -->
+    <section id="processo" class="py-24 md:py-32 bg-espresso text-light-ink px-5 sm:px-8">
+      <div class="container mx-auto max-w-6xl">
+        <div class="max-w-2xl mb-14" data-reveal-section>
+          <span class="section-eyebrow-light">Processo Terapêutico</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-light-ink leading-[1.15] mb-4">
+            O que trabalhamos ao longo do acompanhamento
           </h2>
+          <p class="text-base sm:text-lg text-light-muted leading-relaxed">
+            A Terapia Cognitivo-Comportamental (TCC) une acolhimento humano e método estruturado para apoiar mudanças
+            consistentes no seu cotidiano.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-7" data-stagger-group>
-          <!-- Card 1 -->
-          <article class="editorial-card" data-stagger-item>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-dark-accent/45 flex items-center justify-center shrink-0">
-                <img src="/assets/balance-5-svgrepo-com.svg" class="w-7 h-7" alt="" aria-hidden="true" width="28"
-                  height="28">
+        <!-- 4 Pilares com ícones lineares finos unificados (stroke-width: 1.5) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-stagger-group>
+          <!-- Pilar 1 -->
+          <article class="pillar-card" data-stagger-item>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl border border-light-muted/25 bg-light-ink/5 flex items-center justify-center text-light-muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-6 h-6">
+                  <path d="M12 3v18M5 8h14M7 8l-3 6h6l-3-6zM17 8l-3 6h6l-3-6zM8 21h8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
               </div>
-              <h3 class="font-bold text-xl text-text-dark-base">Clareza e Equilíbrio</h3>
+              <span class="font-primary text-sm text-light-muted/70" aria-hidden="true">01</span>
             </div>
-            <p class="text-text-secondary leading-relaxed">
-              Compreenda a origem dos seus pensamentos e emoções, identificando e ressignificando padrões que alimentam
-              o sofrimento no cotidiano.
+            <h3 class="text-xl sm:text-2xl font-semibold text-light-ink mb-3">Clareza e Equilíbrio</h3>
+            <p class="text-sm sm:text-base text-light-muted leading-relaxed">
+              Compreenda como seus pensamentos influenciam suas emoções e aprenda a identificar padrões que alimentam o
+              sofrimento no dia a dia.
             </p>
           </article>
 
-          <!-- Card 2 -->
-          <article class="editorial-card" data-stagger-item>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-dark-accent/45 flex items-center justify-center shrink-0">
-                <img src="/assets/ferramenta.svg" class="w-7 h-7" alt="" aria-hidden="true" width="28" height="28">
+          <!-- Pilar 2 -->
+          <article class="pillar-card" data-stagger-item>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl border border-light-muted/25 bg-light-ink/5 flex items-center justify-center text-light-muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-6 h-6">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
               </div>
-              <h3 class="font-bold text-xl text-text-dark-base">Ferramentas para a Vida Real</h3>
+              <span class="font-primary text-sm text-light-muted/70" aria-hidden="true">02</span>
             </div>
-            <p class="text-text-secondary leading-relaxed">
-              Desenvolva estratégias práticas da TCC para lidar com crises de ansiedade, desânimo, estresse e regulação
-              emocional com maior autonomia.
+            <h3 class="text-xl sm:text-2xl font-semibold text-light-ink mb-3">Ferramentas para a Vida Real</h3>
+            <p class="text-sm sm:text-base text-light-muted leading-relaxed">
+              Recursos práticos da TCC para manejar crises de ansiedade, lidar com o desânimo e cultivar regulação
+              emocional com autonomia fora da sessão.
             </p>
           </article>
 
-          <!-- Card 3 -->
-          <article class="editorial-card" data-stagger-item>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-dark-accent/45 flex items-center justify-center shrink-0">
-                <img src="/assets/relacionamento.svg" class="w-7 h-7" alt="" aria-hidden="true" width="28" height="28">
+          <!-- Pilar 3 -->
+          <article class="pillar-card" data-stagger-item>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl border border-light-muted/25 bg-light-ink/5 flex items-center justify-center text-light-muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-6 h-6">
+                  <circle cx="9" cy="8" r="3" />
+                  <circle cx="16.5" cy="9.5" r="2.5" />
+                  <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 14.5c2.2.3 4 1.9 4 4.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
               </div>
-              <h3 class="font-bold text-xl text-text-dark-base">Relacionamentos Mais Saudáveis</h3>
+              <span class="font-primary text-sm text-light-muted/70" aria-hidden="true">03</span>
             </div>
-            <p class="text-text-secondary leading-relaxed">
-              Fortaleça habilidades de comunicação, limites pessoais e assertividade para construir vínculos mais
-              respeitosos e significativos.
+            <h3 class="text-xl sm:text-2xl font-semibold text-light-ink mb-3">Relacionamentos Mais Saudáveis</h3>
+            <p class="text-sm sm:text-base text-light-muted leading-relaxed">
+              Fortaleça a comunicação assertiva, o respeito aos próprios limites e a construção de vínculos afetivos e
+              profissionais mais seguros.
             </p>
           </article>
 
-          <!-- Card 4 -->
-          <article class="editorial-card" data-stagger-item>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-dark-accent/45 flex items-center justify-center shrink-0">
-                <img src="/assets/espaco_seguro.svg" class="w-7 h-7" alt="" aria-hidden="true" width="28" height="28">
+          <!-- Pilar 4 -->
+          <article class="pillar-card" data-stagger-item>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl border border-light-muted/25 bg-light-ink/5 flex items-center justify-center text-light-muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                  class="w-6 h-6">
+                  <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M9.5 12.2l1.8 1.8 3.5-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </div>
-              <h3 class="font-bold text-xl text-text-dark-base">Um Espaço Seguro Para Ser Você</h3>
+              <span class="font-primary text-sm text-light-muted/70" aria-hidden="true">04</span>
             </div>
-            <p class="text-text-secondary leading-relaxed">
-              Um ambiente de escuta ética, acolhedora e sigilosa, livre de julgamentos, onde você pode falar sobre suas
-              vulnerabilidades com tranquilidade.
+            <h3 class="text-xl sm:text-2xl font-semibold text-light-ink mb-3">Um Espaço Seguro Para Ser Você</h3>
+            <p class="text-sm sm:text-base text-light-muted leading-relaxed">
+              Escuta ética, acolhedora e sigilosa, livre de julgamentos, para que você possa elaborar vulnerabilidades e
+              tomar decisões com mais clareza.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 4: SOBRE MIM -->
-    <section id="sobre" class="py-24 md:py-32 bg-light bg-subtle-warm px-6">
-      <div class="container mx-auto max-w-5xl" data-reveal-section>
-        <div
-          class="flex flex-col md:flex-row items-center bg-dark-accent/90 border border-text-body/10 p-8 sm:p-10 md:p-12 rounded-3xl shadow-elevated gap-8 md:gap-12">
-          <!-- Retrato otimizado -->
-          <div class="w-52 h-52 md:w-64 md:h-64 shrink-0 relative">
-            <div class="absolute -inset-2 rounded-full border border-cta-main/30" aria-hidden="true"></div>
-            <img src="/assets/perfil.webp" alt="Retrato da psicóloga Jéssica Alves da Costa" loading="lazy"
-              decoding="async" width="256" height="256"
-              class="relative rounded-full w-full h-full object-cover object-[35%_22%] border-4 border-light shadow-lg">
+    <!-- SEÇÃO 4: SOBRE A PROFISSIONAL (LINHO + FOTO DO AMBIENTE EM PROPORÇÃO VERTICAL) -->
+    <section id="sobre" class="py-24 md:py-32 bg-linen editorial-wash px-5 sm:px-8">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Foto vertical do ambiente aconchegante na proporção original -->
+          <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+            <div class="relative w-full max-w-[380px]">
+              <div class="hidden sm:block absolute -inset-3 -translate-x-3 translate-y-3 rounded-3xl border border-terracotta/25 pointer-events-none"
+                aria-hidden="true"></div>
+              <figure data-image-reveal
+                class="relative rounded-3xl overflow-hidden shadow-editorial bg-ivory aspect-[3/4]">
+                <picture>
+                  <source srcset="/assets/hero-bg.webp" type="image/webp">
+                  <img src="/assets/hero-bg.jpg" alt="Ambiente acolhedor com luz natural, livros e poltrona confortável"
+                    loading="lazy" decoding="async" width="736" height="980"
+                    class="w-full h-full object-cover object-center" data-image-zoom>
+                </picture>
+              </figure>
+            </div>
           </div>
 
           <!-- Bio e credenciais CFP -->
-          <div class="text-center md:text-left">
+          <div class="lg:col-span-7 order-1 lg:order-2" data-reveal-section>
             <span class="section-eyebrow">Sobre Mim</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-text-body mb-1">
+            <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-ink leading-[1.15] mb-2">
               Olá, sou Jéssica Alves da Costa
             </h2>
-            <p class="text-sm sm:text-base font-secondary font-bold text-cta-main mb-5">
+            <p class="text-sm sm:text-base font-secondary font-semibold text-terracotta-dark mb-6">
               Psicóloga Clínica • CRP 13/11854
             </p>
-            <p class="text-base sm:text-lg text-text-bio leading-relaxed mb-7">
-              Sou psicóloga clínica dedicada a acompanhar pessoas em suas jornadas de autoconhecimento e cuidado com a
-              saúde mental. Meu trabalho busca oferecer um espaço ético, acolhedor e estruturado para que você possa
-              elaborar seus desafios e desenvolver recursos práticos para o seu bem-estar.
-            </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="bg-light/95 p-4 rounded-xl border border-text-body/10 shadow-sm">
-                <p class="font-primary text-lg font-bold text-cta-main">Abordagem Clínica</p>
-                <p class="text-sm text-text-secondary font-medium mt-1">
-                  Terapia Cognitivo-Comportamental (TCC)
+            <div class="space-y-4 text-base sm:text-lg text-muted leading-relaxed mb-8">
+              <p>
+                Sou psicóloga clínica dedicada a acompanhar pessoas em suas jornadas de autoconhecimento e cuidado com a
+                saúde emocional. Atuo com base na Terapia Cognitivo-Comportamental (TCC), integrando rigor técnico e uma
+                escuta genuinamente humana.
+              </p>
+              <p>
+                Acredito em uma psicoterapia transparente e colaborativa, na qual construímos juntos um ambiente seguro
+                para compreender suas dores, respeitar sua história e desenvolver autonomia para o cotidiano.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <div class="rounded-2xl bg-ivory/80 border border-ink/10 p-5">
+                <p class="font-primary text-lg font-semibold text-ink">Abordagem Clínica</p>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Terapia Cognitivo-Comportamental (TCC) baseada em evidências.
                 </p>
               </div>
-              <div class="bg-light/95 p-4 rounded-xl border border-text-body/10 shadow-sm">
-                <p class="font-primary text-lg font-bold text-cta-main">Atendimento Online</p>
-                <p class="text-sm text-text-secondary font-medium mt-1">
-                  Sessões individuais sigilosas por videochamada
+              <div class="rounded-2xl bg-ivory/80 border border-ink/10 p-5">
+                <p class="font-primary text-lg font-semibold text-ink">Modalidade Online</p>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                  Sessões individuais por videochamada, conforme Resolução CFP nº 09/2024.
                 </p>
               </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 text-sm font-semibold">
+              <a href="https://lattes.cnpq.br/0454683791391631" data-link="lattes" target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-terracotta-dark hover:text-ink underline underline-offset-4 transition-colors">
+                <span>Consultar Currículo Lattes</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"
+                  class="w-4 h-4">
+                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/jessicalves.psi" data-link="instagram" target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-muted hover:text-ink transition-colors">
+                <span>@jessicalves.psi</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 5: COMO FUNCIONA & FAQ (CFP-compliant) -->
-    <section id="como-funciona" class="py-24 md:py-32 bg-dark-accent px-6">
-      <div class="container mx-auto max-w-4xl">
-        <div class="text-center max-w-3xl mx-auto mb-14" data-reveal-section>
-          <span class="section-eyebrow">Abordagem e Atendimento</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-text-body mb-5 leading-tight">
-            A ciência por trás do cuidado e como funciona o atendimento
+    <!-- SEÇÃO 5: COMO FUNCIONA & DÚVIDAS FREQUENTES (MARFIM) -->
+    <section id="como-funciona" class="py-24 md:py-32 bg-ivory px-5 sm:px-8">
+      <div class="container mx-auto max-w-6xl">
+        <!-- Jornada em 3 etapas -->
+        <div class="max-w-2xl mb-12" data-reveal-section>
+          <span class="section-eyebrow">Como Funciona</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-ink leading-[1.15] mb-4">
+            Da primeira mensagem ao início do acompanhamento
           </h2>
-          <p class="text-base sm:text-lg text-text-secondary font-secondary leading-relaxed">
-            A Terapia Cognitivo-Comportamental (TCC) é uma abordagem amplamente estudada na psicologia clínica, voltada
-            à compreensão da relação entre pensamentos, emoções e comportamentos no enfrentamento da ansiedade,
-            depressão e outros desafios emocionais.
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            Um percurso simples, claro e ético desde o primeiro contato.
           </p>
         </div>
 
-        <!-- Etapas do atendimento -->
-        <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14" data-stagger-group>
-          <li class="editorial-card" data-stagger-item>
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cta-main text-white font-bold text-sm mb-4"
-              aria-hidden="true">01</span>
-            <h3 class="text-lg font-bold text-text-dark-base mb-2">Primeiro contato</h3>
-            <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-              Você envia uma mensagem pelo WhatsApp para esclarecer dúvidas sobre horários disponíveis e funcionamento
-              das sessões.
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20" data-stagger-group>
+          <li class="step-card" data-stagger-item>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-primary text-3xl font-semibold text-terracotta/80" aria-hidden="true">01</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                class="w-5 h-5 text-terracotta-dark">
+                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-ink mb-2">Primeiro contato</h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Você envia uma mensagem pelo WhatsApp para tirar dúvidas iniciais e consultar a disponibilidade de
+              horários.
             </p>
           </li>
-          <li class="editorial-card" data-stagger-item>
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cta-main text-white font-bold text-sm mb-4"
-              aria-hidden="true">02</span>
-            <h3 class="text-lg font-bold text-text-dark-base mb-2">Alinhamento ético</h3>
-            <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-              Definimos dia, horário e as orientações sobre privacidade, plataforma segura e contrato terapêutico do
-              atendimento online.
+
+          <li class="step-card" data-stagger-item>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-primary text-3xl font-semibold text-terracotta/80" aria-hidden="true">02</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                class="w-5 h-5 text-terracotta-dark">
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-ink mb-2">Alinhamento ético</h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Definimos dia, horário, plataforma de videochamada e todas as orientações sobre privacidade e contrato
+              terapêutico.
             </p>
           </li>
-          <li class="editorial-card" data-stagger-item>
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-cta-main text-white font-bold text-sm mb-4"
-              aria-hidden="true">03</span>
-            <h3 class="text-lg font-bold text-text-dark-base mb-2">Sessões regulares</h3>
-            <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-              Encontros individuais por videochamada, conduzidos de forma colaborativa e respeitando os seus objetivos e
-              o seu tempo.
+
+          <li class="step-card" data-stagger-item>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-primary text-3xl font-semibold text-terracotta/80" aria-hidden="true">03</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"
+                class="w-5 h-5 text-terracotta-dark">
+                <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-ink mb-2">Sessões regulares</h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Encontros individuais em ambiente virtual sigiloso, conduzidos de maneira colaborativa e respeitando o seu
+              ritmo.
             </p>
           </li>
         </ol>
 
-        <!-- Dúvidas Frequentes (Acordeão acessível) -->
-        <div class="space-y-4" data-reveal-section>
-          <h3 class="text-2xl font-bold text-text-body text-center mb-6">Dúvidas frequentes</h3>
-
-          <div class="faq-item" data-open="false">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
-              <span>Como funciona a Terapia Cognitivo-Comportamental (TCC)?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="px-6 pb-5 text-text-secondary leading-relaxed">
-                  A TCC é uma abordagem colaborativa e estruturada que investiga como interpretamos as situações do dia
-                  a dia e como isso influencia nossas emoções e atitudes. Juntos, trabalhamos estratégias concretas para
-                  ampliar sua autonomia emocional.
-                </p>
-              </div>
-            </div>
+        <!-- FAQ em 2 colunas (cabeçalho sticky à esquerda no desktop + acordeão à direita) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pt-12 border-t border-ink/10">
+          <div class="lg:col-span-4 lg:sticky lg:top-28" data-reveal-section>
+            <span class="section-eyebrow">Dúvidas Frequentes</span>
+            <h3 class="text-2xl sm:text-3xl font-semibold text-ink leading-tight mb-4">
+              Perguntas comuns antes de começar
+            </h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Se tiver qualquer outra pergunta sobre o atendimento online ou sobre a TCC, você pode perguntar
+              diretamente pelo WhatsApp.
+            </p>
           </div>
 
-          <div class="faq-item" data-open="false">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
-              <span>Como funciona o atendimento online e o sigilo profissional?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="px-6 pb-5 text-text-secondary leading-relaxed">
-                  As sessões seguem a Resolução CFP nº 09/2024 e o Código de Ética Profissional do Psicólogo, realizadas
-                  por videochamada em ambiente seguro. Recomenda-se estar em um local reservado, com boa conexão e fones
-                  de ouvido para preservar a sua privacidade.
-                </p>
+          <div class="lg:col-span-8 space-y-3.5" data-reveal-section>
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1"
+                id="faq-btn-1">
+                <span>Como funciona a Terapia Cognitivo-Comportamental (TCC)?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                    A TCC é uma abordagem colaborativa e baseada em evidências que investiga a relação entre
+                    pensamentos, emoções e comportamentos. Ao longo das sessões, desenvolvemos estratégias práticas para
+                    ampliar sua clareza e autonomia emocional.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="faq-item" data-open="false">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
-              <span>Como consultar disponibilidade e informações sobre as sessões?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="px-6 pb-5 text-text-secondary leading-relaxed">
-                  Basta enviar uma mensagem pelo WhatsApp. Todas as informações sobre horários disponíveis, duração dos
-                  encontros e condições do contrato terapêutico são passadas diretamente e de forma transparente.
-                </p>
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2"
+                id="faq-btn-2">
+                <span>Como funciona o atendimento online e o sigilo profissional?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                    As sessões seguem a Resolução CFP nº 09/2024 e o Código de Ética Profissional do Psicólogo,
+                    acontecendo por videochamada em ambiente seguro. Recomenda-se estar em local reservado, com boa
+                    conexão e fones de ouvido para proteger sua privacidade.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="faq-item" data-open="false">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
-              <span>O atendimento online atende casos de urgência ou emergência?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="px-6 pb-5 text-text-secondary leading-relaxed">
-                  Não. Em conformidade com as diretrizes do CFP, a psicoterapia online não substitui o atendimento
-                  presencial em situações de urgência, emergência ou risco iminente. Caso esteja em crise, procure o
-                  pronto-socorro mais próximo ou acione o <strong>CVV (disque 188)</strong> ou o
-                  <strong>SAMU (192)</strong>.
-                </p>
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3"
+                id="faq-btn-3">
+                <span>Como consultar horários e informações sobre as sessões?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                    Basta enviar uma mensagem pelo WhatsApp. Todas as informações sobre disponibilidade de horários,
+                    duração dos encontros e condições do contrato terapêutico são esclarecidas diretamente de forma
+                    transparente.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-open="false">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4"
+                id="faq-btn-4">
+                <span>O atendimento online serve para situações de urgência ou emergência?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed">
+                    Não. Em conformidade com as diretrizes do CFP, o atendimento online não substitui o cuidado
+                    presencial em situações de urgência, emergência ou risco iminente. Caso esteja em crise, procure o
+                    pronto-socorro mais próximo ou acione o <strong>CVV (disque 188)</strong> ou o
+                    <strong>SAMU (192)</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -456,65 +663,93 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 6: CONTATO / CTA FINAL -->
-    <section id="contato" class="py-24 md:py-32 bg-light bg-subtle-warm px-6">
-      <div class="container mx-auto max-w-3xl" data-reveal-section>
-        <div class="text-center bg-white/70 backdrop-blur-sm border border-text-body/10 p-8 sm:p-12 rounded-3xl shadow-elevated">
+    <!-- SEÇÃO 6: CONVITE AO CONTATO (LINHO) -->
+    <section id="contato" class="py-24 md:py-32 bg-linen editorial-wash px-5 sm:px-8">
+      <div class="container mx-auto max-w-4xl" data-reveal-section>
+        <div
+          class="relative overflow-hidden rounded-[2rem] bg-ivory/90 border border-ink/10 shadow-editorial px-7 py-12 sm:px-14 sm:py-16 text-center">
           <span class="section-eyebrow">Contato</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-text-dark-base mb-4 leading-tight">
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink leading-[1.14] max-w-2xl mx-auto mb-5">
             Sua jornada de cuidado começa com um primeiro passo.
           </h2>
-          <p class="text-base sm:text-lg md:text-xl text-text-secondary mb-8 font-secondary leading-relaxed">
-            Entre em contato pelo WhatsApp para tirar suas dúvidas sobre o atendimento psicológico online, verificar a
-            disponibilidade de horários e agendar sua sessão.
+          <p class="text-base sm:text-lg text-muted max-w-xl mx-auto leading-relaxed mb-9">
+            Envie uma mensagem pelo WhatsApp para esclarecer suas dúvidas sobre o acompanhamento psicológico online e
+            verificar a disponibilidade de horários.
           </p>
 
           <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
-            class="btn-cta-main text-lg sm:text-xl px-10 py-4 shadow-lg hover:-translate-y-0.5 mb-5">
-            Conversar pelo WhatsApp
+            class="btn-primary text-base sm:text-lg px-9 py-4 shadow-card mb-6">
+            <span>Conversar pelo WhatsApp</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"
+              class="w-4 h-4">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </a>
 
-          <p class="text-sm text-text-secondary font-medium">
-            Atendimento 100% online, ético e sigiloso • Jéssica Alves da Costa — Psicóloga | CRP 13/11854
+          <p class="text-xs sm:text-sm text-muted">
+            Atendimento 100% online, ético e sigiloso • Jéssica Alves da Costa — Psicóloga Clínica | CRP 13/11854
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-footer text-text-light py-12 px-6">
-    <div class="container mx-auto max-w-5xl text-center">
-      <h2 class="text-2xl font-bold font-primary">Jéssica Alves da Costa</h2>
-      <p class="text-text-light/90 mt-1 font-secondary">Psicóloga Clínica | CRP 13/11854</p>
+  <!-- FOOTER ESPRESSO PROFUNDO -->
+  <footer class="bg-espresso-deep text-light-ink py-14 px-5 sm:px-8">
+    <div class="container mx-auto max-w-6xl">
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 pb-10 border-b border-light-ink/15">
+        <div class="text-center md:text-left">
+          <img src="/assets/logo_branco.svg" alt="Logotipo branco Jéssica Alves Psicóloga"
+            class="h-12 w-auto mx-auto md:mx-0 mb-3 opacity-95" width="120" height="48">
+          <h2 class="text-xl font-semibold font-primary text-light-ink">Jéssica Alves da Costa</h2>
+          <p class="text-sm text-light-muted mt-1">Psicóloga Clínica | CRP 13/11854</p>
+        </div>
 
-      <!-- Links profissionais -->
-      <div class="flex flex-wrap items-center justify-center gap-6 mt-6">
-        <a href="https://www.instagram.com/jessicalves.psi" data-link="instagram" target="_blank"
-          rel="noopener noreferrer" aria-label="Instagram da psicóloga Jéssica Alves da Costa (abre em nova aba)"
-          class="hero-focus-light inline-flex items-center gap-2 text-text-light hover:opacity-80 transition-opacity">
-          <img src="/assets/instagram.svg" width="22" height="22" alt="" aria-hidden="true">
-          <span class="text-sm font-medium">@jessicalves.psi</span>
-        </a>
+        <div class="flex flex-wrap items-center justify-center md:justify-end gap-6 text-sm">
+          <a href="https://www.instagram.com/jessicalves.psi" data-link="instagram" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram da psicóloga Jéssica Alves da Costa (abre em nova aba)"
+            class="focus-on-dark inline-flex items-center gap-2 text-light-ink hover:text-light-muted transition-colors">
+            <img src="/assets/instagram.svg" width="18" height="18" alt="" aria-hidden="true">
+            <span>@jessicalves.psi</span>
+          </a>
 
-        <a href="https://lattes.cnpq.br/0454683791391631" data-link="lattes" target="_blank" rel="noopener noreferrer"
-          class="hero-focus-light text-sm font-medium underline underline-offset-4 text-text-light hover:opacity-80 transition-opacity">
-          Currículo Lattes
-        </a>
+          <a href="https://lattes.cnpq.br/0454683791391631" data-link="lattes" target="_blank"
+            rel="noopener noreferrer"
+            class="focus-on-dark underline underline-offset-4 text-light-ink hover:text-light-muted transition-colors">
+            Currículo Lattes
+          </a>
+
+          <a href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
+            class="focus-on-dark underline underline-offset-4 text-light-ink hover:text-light-muted transition-colors">
+            WhatsApp
+          </a>
+        </div>
       </div>
 
-      <!-- Aviso ético de emergência (CFP 09/2024) -->
-      <p class="text-xs text-text-light/75 max-w-2xl mx-auto mt-8 leading-relaxed border-t border-text-light/15 pt-6">
-        Atenção: este site tem caráter informativo e não oferece atendimento imediato para situações de urgência ou
-        emergência. Em caso de crise, ligue gratuitamente para o CVV (188), acione o SAMU (192) ou procure o hospital
-        mais próximo.
-      </p>
-
-      <p class="text-xs text-text-light/70 mt-4">
-        &copy; <span id="current-year">2026</span> Jéssica Alves da Costa. Todos os direitos reservados.
-      </p>
+      <!-- Aviso ético CFP 09/2024 + Copyright -->
+      <div class="pt-8 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-light-muted/85">
+        <p class="max-w-2xl leading-relaxed">
+          Atenção: este site tem caráter informativo e não oferece atendimento imediato para situações de urgência ou
+          emergência. Em caso de crise, ligue para o CVV (188), acione o SAMU (192) ou procure o hospital mais próximo.
+        </p>
+        <p class="shrink-0 text-light-muted/75">
+          &copy; <span id="current-year">2026</span> Jéssica Alves da Costa. Todos os direitos reservados.
+        </p>
+      </div>
     </div>
   </footer>
+
+  <!-- BOTÃO FLUTUANTE DISCRETO DE WHATSAPP (PÓS-HERO, CONTROLÁVEL EM src/config/site.js) -->
+  <a id="floating-whatsapp" href="https://bit.ly/3Vhuqjy" data-cta="whatsapp" target="_blank" rel="noopener noreferrer"
+    aria-label="Conversar pelo WhatsApp com a psicóloga Jéssica Alves da Costa (abre em nova aba)"
+    class="floating-wa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" class="w-5 h-5">
+      <path
+        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
 
   <script type="module" src="/src/main.js"></script>
 </body>

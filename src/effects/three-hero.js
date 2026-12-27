@@ -1,9 +1,9 @@
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   Color,
   Mesh,
+  NormalBlending,
   OrthographicCamera,
   PlaneGeometry,
   Points,
@@ -14,7 +14,7 @@ import {
 } from 'three';
 import { EFFECTS_CONFIG } from '../config/site.js';
 
-const WAVE_VERTEX_SHADER = /* glsl */ `
+const SILK_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
@@ -22,15 +22,15 @@ const WAVE_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Ondas orgânicas suaves em tons quentes inspiradas na luz da janela do Hero
-const WAVE_FRAGMENT_SHADER = /* glsl */ `
+// Ondas orgânicas tipo aquarela/seda suave calibradas para fundo linho claro (#F7F3EC)
+const SILK_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform vec2 uMouse;
   uniform vec2 uResolution;
   uniform float uOpacity;
-  uniform vec3 uColorWarm;
   uniform vec3 uColorSand;
-  uniform vec3 uColorTerracotta;
+  uniform vec3 uColorClay;
+  uniform vec3 uColorMist;
 
   varying vec2 vUv;
 
@@ -41,26 +41,30 @@ const WAVE_FRAGMENT_SHADER = /* glsl */ `
     vec2 m = (uMouse - 0.5) * aspect;
 
     float t = uTime;
-    float w1 = sin(p.x * 2.1 + t * 0.7 + cos(p.y * 1.8 - t * 0.4));
-    float w2 = cos(p.y * 2.4 - t * 0.55 + sin(p.x * 1.6 + t * 0.5));
-    float field = (w1 * 0.5 + w2 * 0.5) * 0.5 + 0.5;
 
-    // Halo suave que segue levemente o ponteiro
-    float distMouse = length(p - m * 0.45);
-    float mouseGlow = exp(-distMouse * distMouse * 2.2) * 0.55;
+    // Camadas suaves de fluxo orgânico
+    float flow1 = sin(p.x * 1.9 + t * 0.55 + cos(p.y * 1.6 - t * 0.35));
+    float flow2 = cos(p.y * 2.1 - t * 0.45 + sin(p.x * 1.4 + t * 0.4));
+    float ribbon = sin((p.x * 0.9 - p.y * 1.2) * 2.4 + flow1 * 0.8 + t * 0.3);
 
-    // Vinheta suave para concentrar o brilho longe das bordas extremas
-    float centerMask = 1.0 - smoothstep(0.15, 1.05, length(p * vec2(0.85, 1.05)));
+    float wave = smoothstep(-0.35, 0.85, (flow1 * 0.45 + flow2 * 0.35 + ribbon * 0.2));
 
-    vec3 col = mix(uColorTerracotta, uColorSand, smoothstep(0.15, 0.85, field));
-    col = mix(col, uColorWarm, clamp(mouseGlow + field * 0.25, 0.0, 1.0));
+    // Halo suave acompanhando levemente o ponteiro
+    float distMouse = length(p - m * 0.55);
+    float mouseTint = exp(-distMouse * distMouse * 2.4);
 
-    float alpha = (field * 0.45 + mouseGlow * 0.65) * centerMask * uOpacity;
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.45));
+    // Mantém bordas sutis para integrar perfeitamente ao fundo linho
+    float edgeFade = 1.0 - smoothstep(0.25, 1.15, length(p * vec2(0.75, 0.95)));
+
+    vec3 col = mix(uColorSand, uColorClay, smoothstep(0.25, 0.9, wave));
+    col = mix(col, uColorMist, clamp(mouseTint * 0.55 + smoothstep(0.55, 1.0, flow2 * 0.5 + 0.5) * 0.3, 0.0, 0.7));
+
+    float alpha = (wave * 0.52 + mouseTint * 0.32) * edgeFade * uOpacity;
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.42));
   }
 `;
 
-const PARTICLE_VERTEX_SHADER = /* glsl */ `
+const MOTES_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform vec2 uMouse;
   uniform float uPixelRatio;
@@ -73,22 +77,20 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
   void main() {
     vec3 pos = position;
 
-    // Deriva lenta e orgânica
-    pos.y += sin(uTime * 0.45 + aPhase) * 0.08;
-    pos.x += cos(uTime * 0.35 + aPhase * 1.3) * 0.06;
+    pos.y += sin(uTime * 0.4 + aPhase) * 0.07;
+    pos.x += cos(uTime * 0.32 + aPhase * 1.25) * 0.05;
 
-    // Resposta sutil ao ponteiro
-    pos.x += (uMouse.x - 0.5) * 0.09 * (0.4 + aScale * 0.6);
-    pos.y += (uMouse.y - 0.5) * -0.07 * (0.4 + aScale * 0.6);
+    pos.x += (uMouse.x - 0.5) * 0.07 * (0.35 + aScale * 0.65);
+    pos.y += (uMouse.y - 0.5) * -0.05 * (0.35 + aScale * 0.65);
 
-    vAlpha = 0.45 + 0.55 * sin(uTime * 0.8 + aPhase * 2.0);
+    vAlpha = 0.4 + 0.6 * sin(uTime * 0.75 + aPhase * 1.8);
 
     gl_Position = vec4(pos.xy, 0.0, 1.0);
-    gl_PointSize = (6.0 + aScale * 14.0) * uPixelRatio;
+    gl_PointSize = (5.0 + aScale * 11.0) * uPixelRatio;
   }
 `;
 
-const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
+const MOTES_FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uColor;
   uniform float uOpacity;
   varying float vAlpha;
@@ -97,14 +99,14 @@ const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
     float dist = length(gl_PointCoord - vec2(0.5));
     if (dist > 0.5) discard;
 
-    float softEdge = smoothstep(0.5, 0.05, dist);
+    float softEdge = smoothstep(0.5, 0.08, dist);
     gl_FragColor = vec4(uColor, softEdge * softEdge * vAlpha * uOpacity);
   }
 `;
 
 /**
- * Inicializa a camada ambiental Three.js no Hero.
- * Retorna uma função `dispose()` para encerrar recursos WebGL de forma limpa.
+ * Inicializa a camada ambiental Three.js em fundo claro (NormalBlending) no Split Hero.
+ * Retorna uma função `dispose()` para liberar os recursos WebGL.
  */
 export function initHeroThree(container, sectionEl) {
   const cfg = EFFECTS_CONFIG.three;
@@ -118,7 +120,6 @@ export function initHeroThree(container, sectionEl) {
       powerPreference: 'low-power',
     });
   } catch {
-    // Fallback silencioso caso o navegador/GPU não suporte WebGL
     return () => {};
   }
 
@@ -135,36 +136,35 @@ export function initHeroThree(container, sectionEl) {
   const currentMouse = new Vector2(0.5, 0.5);
   const resolution = new Vector2(container.clientWidth || 1, container.clientHeight || 1);
 
-  // Camada 1: ondas orgânicas
+  // Camada 1: ondas orgânicas suaves estilo aquarela/seda
   const waveGeometry = new PlaneGeometry(2, 2);
   const waveMaterial = new ShaderMaterial({
-    vertexShader: WAVE_VERTEX_SHADER,
-    fragmentShader: WAVE_FRAGMENT_SHADER,
+    vertexShader: SILK_VERTEX_SHADER,
+    fragmentShader: SILK_FRAGMENT_SHADER,
     transparent: true,
     depthWrite: false,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
     uniforms: {
       uTime: { value: 0 },
       uMouse: { value: currentMouse },
       uResolution: { value: resolution },
       uOpacity: { value: cfg.waveOpacity },
-      uColorWarm: { value: new Color('#F2EBE0') },
-      uColorSand: { value: new Color('#C9BCAA') },
-      uColorTerracotta: { value: new Color('#875F45') },
+      uColorSand: { value: new Color('#DFD4C4') },
+      uColorClay: { value: new Color('#C9B59E') },
+      uColorMist: { value: new Color('#B9C7D4') },
     },
   });
-  const waveMesh = new Mesh(waveGeometry, waveMaterial);
-  scene.add(waveMesh);
+  scene.add(new Mesh(waveGeometry, waveMaterial));
 
-  // Camada 2: partículas flutuantes suaves
+  // Camada 2: partículas sutis em terracota translúcido
   const count = cfg.particleCount;
   const positions = new Float32Array(count * 3);
   const scales = new Float32Array(count);
   const phases = new Float32Array(count);
 
   for (let i = 0; i < count; i += 1) {
-    positions[i * 3] = (Math.random() * 2 - 1) * 0.95;
-    positions[i * 3 + 1] = (Math.random() * 2 - 1) * 0.92;
+    positions[i * 3] = (Math.random() * 2 - 1) * 0.94;
+    positions[i * 3 + 1] = (Math.random() * 2 - 1) * 0.9;
     positions[i * 3 + 2] = 0;
     scales[i] = Math.random();
     phases[i] = Math.random() * Math.PI * 2;
@@ -176,21 +176,20 @@ export function initHeroThree(container, sectionEl) {
   particleGeometry.setAttribute('aPhase', new BufferAttribute(phases, 1));
 
   const particleMaterial = new ShaderMaterial({
-    vertexShader: PARTICLE_VERTEX_SHADER,
-    fragmentShader: PARTICLE_FRAGMENT_SHADER,
+    vertexShader: MOTES_VERTEX_SHADER,
+    fragmentShader: MOTES_FRAGMENT_SHADER,
     transparent: true,
     depthWrite: false,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
     uniforms: {
       uTime: { value: 0 },
       uMouse: { value: currentMouse },
       uPixelRatio: { value: pixelRatio },
-      uColor: { value: new Color('#E2DED2') },
+      uColor: { value: new Color('#875F45') },
       uOpacity: { value: cfg.particleOpacity },
     },
   });
-  const particles = new Points(particleGeometry, particleMaterial);
-  scene.add(particles);
+  scene.add(new Points(particleGeometry, particleMaterial));
 
   let rafId = null;
   let isVisible = true;

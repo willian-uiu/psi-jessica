@@ -1,7 +1,8 @@
 import { SITE_CONFIG } from '../config/site.js';
 
 /**
- * Inicializa links configuráveis, cabeçalho dinâmico, menu mobile acessível e acordeão do FAQ.
+ * Inicializa links configuráveis, header compacto, menu mobile acessível,
+ * acordeão de FAQ e botão flutuante discreto de WhatsApp pós-Hero.
  */
 export function initInteractions({ onLayoutChange } = {}) {
   // 1. Sincroniza links centralizados a partir de SITE_CONFIG
@@ -21,11 +22,11 @@ export function initInteractions({ onLayoutChange } = {}) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 3. Header com estado scrolled
+  // 3. Header fino que compacta suavemente ao rolar
   const header = document.getElementById('main-header');
   const updateHeader = () => {
     if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 40);
+    header.classList.toggle('scrolled', window.scrollY > 36);
   };
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
@@ -83,7 +84,6 @@ export function initInteractions({ onLayoutChange } = {}) {
     trigger.addEventListener('click', () => {
       const wasOpen = item.getAttribute('data-open') === 'true';
 
-      // Fecha os demais para manter leitura limpa
       faqItems.forEach((other) => {
         const otherBtn = other.querySelector('.faq-trigger');
         other.setAttribute('data-open', 'false');
@@ -100,4 +100,30 @@ export function initInteractions({ onLayoutChange } = {}) {
       }
     });
   });
+
+  // 6. Botão flutuante discreto de WhatsApp (aparece apenas após sair do Hero)
+  const floatingWa = document.getElementById('floating-whatsapp');
+  const heroSection = document.getElementById('inicio');
+  if (floatingWa) {
+    if (!SITE_CONFIG.showFloatingWhatsapp) {
+      floatingWa.hidden = true;
+    } else if (heroSection) {
+      const setFloatingVisible = (visible) => {
+        floatingWa.classList.toggle('is-visible', visible);
+        floatingWa.setAttribute('aria-hidden', String(!visible));
+        floatingWa.tabIndex = visible ? 0 : -1;
+      };
+
+      setFloatingVisible(false);
+
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          const heroInView = Boolean(entries[0]?.isIntersecting);
+          setFloatingVisible(!heroInView);
+        },
+        { threshold: 0.15 }
+      );
+      heroObserver.observe(heroSection);
+    }
+  }
 }
