@@ -12,7 +12,7 @@ Vitrine institucional estática ultraleve da psicóloga clínica **Jéssica Alve
 - **Fluxo integrado ao `agendamentoPSI-C-`**:
   - CTA principal (**Agendar consulta online**) direcionado para `SITE_CONFIG.bookingUrl` (`https://agendamento.jessicalvespsi.com`).
   - Canal secundário + botão flutuante discreto para dúvidas via WhatsApp (`SITE_CONFIG.whatsappUrl`).
-  - Seções *Como Funciona* e *FAQ* alinhadas às regras reais do sistema (agenda pública em tempo real, Google + Pix, convite Google Agenda, reagendamento ≥ 2h, cancelamento ≥ 12h e link LGPD `/privacidade`), em conformidade com o CFP (Resolução nº 010/2005 Art. 20, Nota Técnica nº 1/2022 e Resolução nº 09/2024).
+  - Seções *Como Funciona* e *FAQ* alinhadas às regras reais do sistema (agenda pública em tempo real, Google + Pix ou cartão de crédito, convite Google Agenda, reagendamento ≥ 2h, cancelamento ≥ 12h e link LGPD `/privacidade`), em conformidade com o CFP (Resolução nº 010/2005 Art. 20, Nota Técnica nº 1/2022 e Resolução nº 09/2024).
 
 ## Stack e Performance
 
